@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
-import type { AppPlaylist, AppVideo } from "@/lib/catalog-types";
-import { DemoApiError, fetchDemoPlaylist, fetchDemoPlaylistVideos } from "@/lib/demo-api";
+import { useLocale, useTranslations } from "next-intl";
+import type { AppPlaylist, AppVideo, CatalogTopicsResponse } from "@/lib/catalog-types";
+import {
+  DemoApiError,
+  fetchDemoPlaylist,
+  fetchDemoPlaylistVideos,
+  fetchDemoTopics,
+} from "@/lib/demo-api";
+import { demoLangForLocale } from "@/lib/demo-locale";
+import { topicIconForSlug } from "@/lib/demo-topic-icons";
+import { resolvePlaylistTopics } from "@/lib/demo-topic-style";
 import { formatDuration } from "@/lib/demo-format";
 import { trackEvent } from "@/lib/analytics";
 import { PreviewPlayer } from "./PreviewPlayer";
@@ -27,11 +35,13 @@ function isPlayableVideo(video: AppVideo): boolean {
 
 export function PlaylistDialog({ playlistId, country, onClose }: Props) {
   const t = useTranslations("demo");
+  const locale = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const dialogHeadRef = useRef<HTMLDivElement>(null);
   const playerAnchorRef = useRef<HTMLDivElement>(null);
   const [playlist, setPlaylist] = useState<AppPlaylist | null>(null);
+  const [topicCatalog, setTopicCatalog] = useState<CatalogTopicsResponse | null>(null);
   const [videos, setVideos] = useState<AppVideo[]>([]);
   const [activeVideo, setActiveVideo] = useState<AppVideo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,14 +58,21 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
 
       try {
         const query = new URLSearchParams({ country }).toString();
-        const [playlistData, videosData] = await Promise.all([
+        const [playlistData, videosData, topicsData] = await Promise.all([
           fetchDemoPlaylist(playlistId, query, { signal: controller.signal }),
           fetchDemoPlaylistVideos(playlistId, `${query}&maxResults=${WEB_PREVIEW_VIDEO_LIMIT}`, {
             signal: controller.signal,
           }),
+          fetchDemoTopics(`lang=${demoLangForLocale(locale)}`, {
+            signal: controller.signal,
+          }).catch((err) => {
+            if (controller.signal.aborted) throw err;
+            return null;
+          }),
         ]);
 
         setPlaylist(playlistData as AppPlaylist);
+        setTopicCatalog((topicsData as CatalogTopicsResponse | null) ?? null);
         const playable = (videosData as { items: AppVideo[] }).items.filter(isPlayableVideo);
         setVideos(playable);
         setActiveVideo(null);
@@ -76,7 +93,7 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
 
     load();
     return () => controller.abort();
-  }, [country, playlistId, t]);
+  }, [country, locale, playlistId, t]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -129,6 +146,11 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
         .filter(Boolean)
         .join(" · ")
     : "";
+
+  const playlistTopics = useMemo(
+    () => resolvePlaylistTopics(playlist?.topics, topicCatalog),
+    [playlist?.topics, topicCatalog],
+  );
 
   const visibleVideos = videos.slice(0, WEB_PREVIEW_VIDEO_LIMIT);
   const totalVideos = playlist?.videoCount ?? videos.length;
@@ -202,6 +224,25 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
             <div className={styles.dialogTitle}>
               <h2 id="demo-playlist-title">{playlist?.title}</h2>
               {meta ? <p>{meta}</p> : null}
+              {playlistTopics.length > 0 ? (
+                <ul className={styles.dialogTopics} aria-label={t("playlistTopics")}>
+                  {playlistTopics.map((topic) => (
+                    <li
+                      key={topic.slug}
+                      className={styles.dialogTopicTag}
+                      style={{
+                        background: topic.tone.background,
+                        color: topic.tone.color,
+                      }}
+                    >
+                      <span aria-hidden="true">
+                        {topicIconForSlug(topic.slug, topic.parentSlug)}
+                      </span>
+                      <span>{topic.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ) : (
             <div className={styles.dialogTitle} aria-hidden="true" />

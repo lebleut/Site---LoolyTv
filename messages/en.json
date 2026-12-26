@@ -260,6 +260,7 @@
     "close": "Close",
     "noVideos": "No previewable videos in this playlist for your region.",
     "videoTagShort": "Short",
+    "playlistTopics": "Playlist topics",
     "playlistPreviewLimit": "Showing {shown} of {total} videos — web preview only. Join the pre-tester list for the full playlist in the app.",
     "filters": {
       "age": "Age band",

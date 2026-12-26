@@ -260,6 +260,7 @@
     "close": "Cerrar",
     "noVideos": "No hay vídeos previsualizables en esta lista para tu región.",
     "videoTagShort": "Short",
+    "playlistTopics": "Temas de la lista",
     "playlistPreviewLimit": "Mostrando {shown} de {total} vídeos — vista previa web solamente. Únete a la lista de pre-test para la lista completa en la app.",
     "filters": {
       "age": "Franja de edad",

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { AppPlaylist } from "@/lib/catalog-types";
+import { upgradeThumbnail } from "@/lib/demo-thumbnail";
 import {
   chosenPlaylistCover,
   playlistCoverFallback,
@@ -40,8 +41,11 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
   const mediaRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState(() => chosenPlaylistCover(playlist));
   const videoLabel = t("meta.videos", { count: playlist.videoCount });
-  const subtitle = meta ?? playlist.channelTitle;
-  const ariaLabel = [playlist.title, videoLabel].filter(Boolean).join(", ");
+  const channelName = (meta ?? playlist.channelTitle)?.trim() || null;
+  const channelAvatar = upgradeThumbnail(playlist.channelThumbnail, "hq");
+  const ariaLabel = [playlist.title, channelName, videoLabel]
+    .filter(Boolean)
+    .join(", ");
 
   useEffect(() => {
     setThumb(chosenPlaylistCover(playlist));
@@ -108,10 +112,20 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
           {playlist.title}
         </p>
       </div>
-      {subtitle ? (
-        <div className={styles.cardBody}>
-          <p className={styles.cardMeta} dir="auto">
-            {subtitle}
+      {channelName ? (
+        <div className={`${styles.cardBody} ${styles.playlistCardBody}`}>
+          {channelAvatar ? (
+            <Image
+              src={channelAvatar}
+              alt=""
+              width={48}
+              height={48}
+              className={styles.playlistCardAvatar}
+              unoptimized
+            />
+          ) : null}
+          <p className={styles.playlistCardChannel} dir="auto">
+            {channelName}
           </p>
         </div>
       ) : null}

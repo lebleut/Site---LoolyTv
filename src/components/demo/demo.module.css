@@ -571,14 +571,15 @@
 
 .cardCoverTitle {
   position: absolute;
-  inset-inline: 0.7rem;
-  bottom: 0.62rem;
+  inset-inline: 0.72rem;
+  bottom: 0.38rem;
   margin: 0;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.25;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -588,17 +589,67 @@
   pointer-events: none;
 }
 
+.playlistCard .playlistCardBody {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.48rem;
+  min-width: 0;
+  padding: 0.38rem 0.72rem 0.7rem;
+}
+
+.playlistCard .playlistCardAvatar {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  object-fit: cover;
+  background: var(--color-surface-alt);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-border) 80%, white);
+}
+
+.playlistCard .playlistCardChannel {
+  margin: 0;
+  min-width: 0;
+  flex: 1 1 auto;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
 @media (max-width: 720px) {
   .cardCoverTitle {
     inset-inline: 0.58rem;
-    bottom: 0.52rem;
-    font-size: 0.84rem;
+    bottom: 0.32rem;
+    font-size: 0.9rem;
   }
 
   .cardCoverCount {
     top: 0.42rem;
     inset-inline-end: 0.42rem;
     font-size: 0.68rem;
+  }
+
+  .playlistCard .playlistCardBody {
+    gap: 0.4rem;
+    padding: 0.32rem 0.58rem 0.62rem;
+  }
+
+  .playlistCard .playlistCardAvatar {
+    width: 1.22rem;
+    height: 1.22rem;
+  }
+
+  .playlistCard .playlistCardChannel {
+    font-size: 0.74rem;
   }
 }
 
@@ -815,6 +866,34 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+}
+
+.dialogTopics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialogTopicTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  max-width: 100%;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.dialogTopicTag span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (min-width: 720px) {

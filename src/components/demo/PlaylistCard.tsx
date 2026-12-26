@@ -1,7 +1,13 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { AppPlaylist } from "@/lib/catalog-types";
+import {
+  chosenPlaylistCover,
+  playlistCoverFallback,
+  resolvePlaylistCover,
+} from "@/lib/playlist-cover";
 import styles from "./demo.module.css";
 
 type Props = {
@@ -11,10 +17,50 @@ type Props = {
 };
 
 export function PlaylistCard({ playlist, meta, onOpen }: Props) {
-  const thumb = playlist.thumbnail ?? "/brand/logo.png";
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState(() => chosenPlaylistCover(playlist));
   const subtitle =
     meta ??
     [playlist.channelTitle, `${playlist.videoCount} videos`].filter(Boolean).join(" · ");
+
+  useEffect(() => {
+    setThumb(chosenPlaylistCover(playlist));
+    const node = mediaRef.current;
+    if (!node) return;
+
+    let cancelled = false;
+    const load = () => {
+      resolvePlaylistCover(playlist)
+        .then((next) => {
+          if (!cancelled) setThumb(next);
+        })
+        .catch(() => {
+          if (!cancelled) setThumb(playlistCoverFallback(playlist));
+        });
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      load();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: "120px" },
+    );
+    observer.observe(node);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [playlist.id, playlist.thumbnail, playlist.coverThumbnails]);
 
   return (
     <button
@@ -23,7 +69,7 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
       onClick={() => onOpen(playlist)}
       aria-label={playlist.title}
     >
-      <div className={styles.cardMedia}>
+      <div ref={mediaRef} className={styles.cardMedia}>
         <Image
           src={thumb}
           alt=""

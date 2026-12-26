@@ -13,6 +13,8 @@ export type AppPlaylist = {
   videoCount: number;
   viewCount?: number | null;
   thumbnail?: string | null;
+  /** Optional stills from playlist videos; the catalog may pick one at random. */
+  coverThumbnails?: string[];
   language?: string | null;
   ageBands?: AgeBand[];
   topics?: string[];

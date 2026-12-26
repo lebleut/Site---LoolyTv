@@ -608,7 +608,12 @@ export function DemoApp() {
             ) : (
               <div className={styles.grid}>
                 {searchResults.map((playlist) => (
-                  <PlaylistCard key={playlist.id} playlist={playlist} onOpen={openPlaylist} />
+                  <PlaylistCard
+                    key={playlist.id}
+                    playlist={playlist}
+                    topicCatalog={topics}
+                    onOpen={openPlaylist}
+                  />
                 ))}
               </div>
             )}
@@ -638,6 +643,7 @@ export function DemoApp() {
               <HorizontalRow
                 title={t("sections.recommendations")}
                 playlists={home.recommendations}
+                topicCatalog={topics}
                 onOpenPlaylist={openPlaylist}
               />
             ) : null}
@@ -650,6 +656,7 @@ export function DemoApp() {
                 items={row.items}
                 actionLabel={t("viewAll")}
                 onAction={() => onFilterChange("topic", row.slug)}
+                topicCatalog={topics}
                 onOpenPlaylist={openPlaylist}
                 onOpenVideo={setPreviewVideo}
               />
@@ -694,6 +701,10 @@ export function DemoApp() {
           playlistId={playlistParam}
           country=""
           onClose={closePlaylist}
+          onTopicSelect={(slug) => {
+            trackEvent("demo_filter_apply", { filter: "topic", value: slug });
+            replaceParams({ playlist: null, topic: slug, q: null, page: null });
+          }}
         />
       ) : null}
     </div>

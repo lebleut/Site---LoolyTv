@@ -543,6 +543,39 @@
   );
 }
 
+.cardCoverTopics {
+  position: absolute;
+  top: 0.45rem;
+  inset-inline-start: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  max-width: calc(100% - 4.4rem);
+  pointer-events: none;
+}
+
+.cardCoverTopic,
+.cardCoverTopicMore {
+  min-width: 0;
+  max-width: 6.6rem;
+  padding: 0.16rem 0.42rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 750;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(10, 14, 28, 0.16);
+}
+
+.cardCoverTopicMore {
+  flex: 0 0 auto;
+  max-width: none;
+  background: rgba(10, 14, 28, 0.74);
+  color: #fff;
+}
+
 .cardCoverCount {
   position: absolute;
   top: 0.5rem;
@@ -630,6 +663,18 @@
     inset-inline: 0.58rem;
     bottom: 0.32rem;
     font-size: 0.9rem;
+  }
+
+  .cardCoverTopics {
+    top: 0.38rem;
+    inset-inline-start: 0.38rem;
+    max-width: calc(100% - 3.8rem);
+  }
+
+  .cardCoverTopic,
+  .cardCoverTopicMore {
+    max-width: 5.4rem;
+    font-size: 0.6rem;
   }
 
   .cardCoverCount {
@@ -883,10 +928,19 @@
   gap: 0.28rem;
   max-width: 100%;
   padding: 0.18rem 0.55rem;
+  border: 0;
   border-radius: 999px;
+  font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.25;
+  cursor: pointer;
+}
+
+.dialogTopicTag:hover,
+.dialogTopicTag:focus-visible {
+  outline: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: 1px;
 }
 
 .dialogTopicTag span:last-child {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { AppPlaylist, ExploreRailItem } from "@/lib/catalog-types";
+import type { AppPlaylist, CatalogTopicsResponse, ExploreRailItem } from "@/lib/catalog-types";
 import { DemoSlider } from "./DemoSlider";
 import { PlaylistCard } from "./PlaylistCard";
 import styles from "./demo.module.css";
@@ -14,6 +14,7 @@ type Props = {
   onAction?: () => void;
   onOpenPlaylist: (playlist: AppPlaylist) => void;
   onOpenVideo?: (video: { id: string; title: string; thumbnail?: string | null }) => void;
+  topicCatalog?: CatalogTopicsResponse | null;
 };
 
 export function HorizontalRow({
@@ -24,6 +25,7 @@ export function HorizontalRow({
   onAction,
   onOpenPlaylist,
   onOpenVideo,
+  topicCatalog = null,
 }: Props) {
   const rail: ExploreRailItem[] =
     items && items.length > 0
@@ -37,7 +39,11 @@ export function HorizontalRow({
         if (item.kind === "playlist") {
           return (
             <li key={`pl-${item.playlist.id}`} className={styles.sliderItem}>
-              <PlaylistCard playlist={item.playlist} onOpen={onOpenPlaylist} />
+              <PlaylistCard
+                playlist={item.playlist}
+                topicCatalog={topicCatalog}
+                onOpen={onOpenPlaylist}
+              />
             </li>
           );
         }

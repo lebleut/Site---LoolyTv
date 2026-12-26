@@ -23,6 +23,7 @@ type Props = {
   playlistId: string;
   country: string;
   onClose: () => void;
+  onTopicSelect?: (slug: string) => void;
 };
 
 const WEB_PREVIEW_VIDEO_LIMIT = 10;
@@ -33,7 +34,7 @@ function isPlayableVideo(video: AppVideo): boolean {
   return true;
 }
 
-export function PlaylistDialog({ playlistId, country, onClose }: Props) {
+export function PlaylistDialog({ playlistId, country, onClose, onTopicSelect }: Props) {
   const t = useTranslations("demo");
   const locale = useLocale();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -227,18 +228,22 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
               {playlistTopics.length > 0 ? (
                 <ul className={styles.dialogTopics} aria-label={t("playlistTopics")}>
                   {playlistTopics.map((topic) => (
-                    <li
-                      key={topic.slug}
-                      className={styles.dialogTopicTag}
-                      style={{
-                        background: topic.tone.background,
-                        color: topic.tone.color,
-                      }}
-                    >
-                      <span aria-hidden="true">
-                        {topicIconForSlug(topic.slug, topic.parentSlug)}
-                      </span>
-                      <span>{topic.label}</span>
+                    <li key={topic.slug}>
+                      <button
+                        type="button"
+                        className={styles.dialogTopicTag}
+                        style={{
+                          background: topic.tone.background,
+                          color: topic.tone.color,
+                        }}
+                        aria-label={t("browseTopic", { topic: topic.label })}
+                        onClick={() => onTopicSelect?.(topic.slug)}
+                      >
+                        <span aria-hidden="true">
+                          {topicIconForSlug(topic.slug, topic.parentSlug)}
+                        </span>
+                        <span>{topic.label}</span>
+                      </button>
                     </li>
                   ))}
                 </ul>

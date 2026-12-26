@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import type { AppPlaylist } from "@/lib/catalog-types";
+import type { AppPlaylist, CatalogTopicsResponse } from "@/lib/catalog-types";
+import { resolvePlaylistTopics } from "@/lib/demo-topic-style";
 import { upgradeThumbnail } from "@/lib/demo-thumbnail";
 import {
   chosenPlaylistCover,
@@ -15,8 +16,11 @@ import styles from "./demo.module.css";
 type Props = {
   playlist: AppPlaylist;
   meta?: string;
+  topicCatalog?: CatalogTopicsResponse | null;
   onOpen: (playlist: AppPlaylist) => void;
 };
+
+const CARD_TOPIC_LIMIT = 2;
 
 function PlaylistGlyph() {
   return (
@@ -36,14 +40,18 @@ function PlaylistGlyph() {
   );
 }
 
-export function PlaylistCard({ playlist, meta, onOpen }: Props) {
+export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Props) {
   const t = useTranslations("demo");
   const mediaRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState(() => chosenPlaylistCover(playlist));
   const videoLabel = t("meta.videos", { count: playlist.videoCount });
   const channelName = (meta ?? playlist.channelTitle)?.trim() || null;
   const channelAvatar = upgradeThumbnail(playlist.channelThumbnail, "hq");
-  const ariaLabel = [playlist.title, channelName, videoLabel]
+  const ownTopics = resolvePlaylistTopics(playlist.ownTopics, topicCatalog);
+  const visibleTopics = ownTopics.slice(0, CARD_TOPIC_LIMIT);
+  const extraTopics = ownTopics.length - visibleTopics.length;
+  const topicLabel = ownTopics.map((topic) => topic.label).join(", ");
+  const ariaLabel = [playlist.title, channelName, videoLabel, topicLabel]
     .filter(Boolean)
     .join(", ");
 
@@ -108,6 +116,25 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
           <PlaylistGlyph />
           <span>{playlist.videoCount}</span>
         </span>
+        {visibleTopics.length > 0 ? (
+          <span className={styles.cardCoverTopics} aria-hidden="true">
+            {visibleTopics.map((topic) => (
+              <span
+                key={topic.slug}
+                className={styles.cardCoverTopic}
+                style={{
+                  background: topic.tone.background,
+                  color: topic.tone.color,
+                }}
+              >
+                {topic.label}
+              </span>
+            ))}
+            {extraTopics > 0 ? (
+              <span className={styles.cardCoverTopicMore}>+{extraTopics}</span>
+            ) : null}
+          </span>
+        ) : null}
         <p className={styles.cardCoverTitle} dir="auto" aria-hidden="true">
           {playlist.title}
         </p>

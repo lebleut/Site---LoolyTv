@@ -17,6 +17,8 @@ export type AppPlaylist = {
   coverThumbnails?: string[];
   language?: string | null;
   ageBands?: AgeBand[];
+  /** Topics assigned directly to the playlist; empty when topics are inherited. */
+  ownTopics?: string[];
   topics?: string[];
   avgDurationSeconds?: number | null;
   nonMadeForKidsCount?: number;

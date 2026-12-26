@@ -15,6 +15,7 @@ const PARENT_TOPIC_ICONS: Record<string, string> = {
   religion: "🕌",
   interactive: "🕹️",
   media: "📱",
+  "sign-language": "🤟",
   gaming: "🎮",
   sports: "⚽",
   lifestyle: "🏡",

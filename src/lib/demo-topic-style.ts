@@ -21,6 +21,7 @@ const PARENT_TOPIC_TONES: Record<string, TopicTone> = {
   religion: { background: "#f1eafe", color: "#6d28d9" },
   interactive: { background: "#e6f8fb", color: "#0e7490" },
   media: { background: "#eef1f6", color: "#475569" },
+  "sign-language": { background: "#e8f4ff", color: "#1d4ed8" },
 };
 
 const FALLBACK_TONE: TopicTone = {

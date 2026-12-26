@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
 import type { AppPlaylist, AppVideo, CatalogTopicsResponse } from "@/lib/catalog-types";
 import {
   DemoApiError,
@@ -23,10 +25,22 @@ type Props = {
   playlistId: string;
   country: string;
   onClose: () => void;
-  onTopicSelect?: (slug: string) => void;
 };
 
 const WEB_PREVIEW_VIDEO_LIMIT = 10;
+
+function topicBrowseHref(
+  pathname: string,
+  searchParams: { toString(): string },
+  slug: string,
+): string {
+  const params = new URLSearchParams(searchParams.toString());
+  params.delete("playlist");
+  params.delete("q");
+  params.delete("page");
+  params.set("topic", slug);
+  return `${pathname}?${params.toString()}`;
+}
 
 function isPlayableVideo(video: AppVideo): boolean {
   if (video.embedBlocked) return false;
@@ -34,9 +48,11 @@ function isPlayableVideo(video: AppVideo): boolean {
   return true;
 }
 
-export function PlaylistDialog({ playlistId, country, onClose, onTopicSelect }: Props) {
+export function PlaylistDialog({ playlistId, country, onClose }: Props) {
   const t = useTranslations("demo");
   const locale = useLocale();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const dialogHeadRef = useRef<HTMLDivElement>(null);
@@ -229,21 +245,26 @@ export function PlaylistDialog({ playlistId, country, onClose, onTopicSelect }: 
                 <ul className={styles.dialogTopics} aria-label={t("playlistTopics")}>
                   {playlistTopics.map((topic) => (
                     <li key={topic.slug}>
-                      <button
-                        type="button"
+                      <Link
+                        href={topicBrowseHref(pathname, searchParams, topic.slug)}
                         className={styles.dialogTopicTag}
                         style={{
                           background: topic.tone.background,
                           color: topic.tone.color,
                         }}
                         aria-label={t("browseTopic", { topic: topic.label })}
-                        onClick={() => onTopicSelect?.(topic.slug)}
+                        onClick={() =>
+                          trackEvent("demo_filter_apply", {
+                            filter: "topic",
+                            value: topic.slug,
+                          })
+                        }
                       >
                         <span aria-hidden="true">
                           {topicIconForSlug(topic.slug, topic.parentSlug)}
                         </span>
                         <span>{topic.label}</span>
-                      </button>
+                      </Link>
                     </li>
                   ))}
                 </ul>

@@ -701,10 +701,6 @@ export function DemoApp() {
           playlistId={playlistParam}
           country=""
           onClose={closePlaylist}
-          onTopicSelect={(slug) => {
-            trackEvent("demo_filter_apply", { filter: "topic", value: slug });
-            replaceParams({ playlist: null, topic: slug, q: null, page: null });
-          }}
         />
       ) : null}
     </div>

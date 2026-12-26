@@ -22,14 +22,21 @@ import {
   fetchDemoUniverses,
 } from "@/lib/demo-api";
 import {
+  ALL_DEMO_CONTENT_LANG,
   DEFAULT_DEMO_AGE_BAND,
   DEMO_AGE_BANDS,
+  demoContentLangFromParam,
+  demoFavoriteLanguagesQuery,
   demoLangForLocale,
   isDemoAgeBand,
+  isDemoContentLang,
 } from "@/lib/demo-locale";
 import { topicIconForSlug, withTopicIcon } from "@/lib/demo-topic-icons";
 import { trackEvent } from "@/lib/analytics";
+import type { AppLocale } from "@/i18n/routing";
+import { Flag } from "@/components/Flags";
 import { DemoSlider } from "./DemoSlider";
+import { DemoLanguageFilter } from "./DemoLanguageFilter";
 import { HorizontalRow } from "./HorizontalRow";
 import { PlaylistCard } from "./PlaylistCard";
 import { PlaylistDialog } from "./PlaylistDialog";
@@ -44,18 +51,20 @@ const MIN_SEARCH_LENGTH = 2;
 function buildBaseQuery(
   locale: string,
   ageBand: string,
+  contentLang: string,
   options?: { forSearch?: boolean },
 ) {
   const uiLang = demoLangForLocale(locale);
   const params = new URLSearchParams({
     prefLang: uiLang,
-    lang: uiLang,
-    // Site locale is the sole favorite language (hard filter + Redis duel).
-    favoriteLanguages: uiLang,
+    // Content eligibility follows the catalog language filter (site locale by default).
+    favoriteLanguages: demoFavoriteLanguagesQuery(contentLang),
   });
 
   if (!options?.forSearch) {
-    // Single shared Redis layout per ageBand × site language.
+    // Browse home uses UI lang for topic labels; Redis layout is ageBand × favorites.
+    // Search omits `lang` so it does not intersect favorites (all langs / other UI locale).
+    params.set("lang", uiLang);
     params.set("variant", "0");
   }
 
@@ -80,6 +89,8 @@ export function DemoApp() {
   const topicParam = searchParams.get("topic") ?? "";
   const ageRaw = searchParams.get("age") ?? DEFAULT_DEMO_AGE_BAND;
   const ageParam = isDemoAgeBand(ageRaw) ? ageRaw : DEFAULT_DEMO_AGE_BAND;
+  const languageParam = demoContentLangFromParam(searchParams.get("language"), locale);
+  const defaultLanguage = demoLangForLocale(locale);
   const sortParam = (searchParams.get("sort") as PlaylistSort | null) ?? "relevance";
   const pageParam = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
   const playlistParam = searchParams.get("playlist") ?? "";
@@ -129,7 +140,8 @@ export function DemoApp() {
   }, [selectedParentTopic, topicParam]);
 
   const hasActiveFilters = Boolean(
-    ageParam ||
+    languageParam !== defaultLanguage ||
+      ageParam ||
       topicParam ||
       qParam.trim() ||
       (isSearching && sortParam !== "relevance"),
@@ -176,8 +188,8 @@ export function DemoApp() {
       setLoadingHome(true);
       setError(null);
 
-      const base = buildBaseQuery(locale, ageParam);
-      // Shared Redis layout: ageBand × site language × variant=0 (no requestId bust).
+      const base = buildBaseQuery(locale, ageParam, languageParam);
+      // Shared Redis layout: ageBand × favorite languages × variant=0.
 
       try {
         const [homeData, universeData, topicsData] = await Promise.all([
@@ -203,7 +215,7 @@ export function DemoApp() {
 
     loadBrowseData();
     return () => controller.abort();
-  }, [ageParam, locale, t]);
+  }, [ageParam, languageParam, locale, t]);
 
   useEffect(() => {
     if (!topicParam.trim()) {
@@ -212,7 +224,7 @@ export function DemoApp() {
     }
     const controller = new AbortController();
     async function loadTopicEntries() {
-      const params = buildBaseQuery(locale, ageParam);
+      const params = buildBaseQuery(locale, ageParam, languageParam);
       params.set("topic", topicParam);
       params.set("limit", "24");
       try {
@@ -226,7 +238,7 @@ export function DemoApp() {
     }
     loadTopicEntries();
     return () => controller.abort();
-  }, [ageParam, locale, topicParam]);
+  }, [ageParam, languageParam, locale, topicParam]);
 
   useEffect(() => {
     if (!isSearching) {
@@ -244,7 +256,7 @@ export function DemoApp() {
       setLoadingSearch(true);
       setError(null);
 
-      const params = buildBaseQuery(locale, ageParam, {
+      const params = buildBaseQuery(locale, ageParam, languageParam, {
         forSearch: true,
       });
       params.set("q", qParam.trim());
@@ -284,6 +296,7 @@ export function DemoApp() {
   }, [
     ageParam,
     isSearching,
+    languageParam,
     locale,
     pageParam,
     qParam,
@@ -307,7 +320,13 @@ export function DemoApp() {
   const onFilterChange = (key: string, value: string) => {
     trackEvent("demo_filter_apply", { filter: key, value });
     const updates: Record<string, string | null> = { page: null };
-    updates[key] = value || null;
+    if (key === "language") {
+      if (!value) updates.language = ALL_DEMO_CONTENT_LANG;
+      else if (value === defaultLanguage) updates.language = null;
+      else updates.language = value;
+    } else {
+      updates[key] = value || null;
+    }
     if (key === "topic") updates.page = null;
     replaceParams(updates);
   };
@@ -352,6 +371,14 @@ export function DemoApp() {
           </div>
 
           <div className={styles.filters}>
+            <div className={styles.filterGroup}>
+              <label htmlFor="demo-language">{t("filters.language")}</label>
+              <DemoLanguageFilter
+                value={languageParam}
+                onChange={(next) => onFilterChange("language", next)}
+              />
+            </div>
+
             <div className={styles.filterGroup}>
               <label htmlFor="demo-age">{t("filters.age")}</label>
               <select
@@ -441,6 +468,33 @@ export function DemoApp() {
                 >
                   <span className={styles.filterTagText}>
                     {t("filters.searchTag", { query: qParam.trim() })}
+                  </span>
+                  <span className={styles.filterTagClose} aria-hidden="true">
+                    ×
+                  </span>
+                </button>
+              ) : null}
+
+              {languageParam !== defaultLanguage ? (
+                <button
+                  type="button"
+                  className={styles.filterTag}
+                  aria-label={`${t("filters.removeFilter")}: ${
+                    languageParam && isDemoContentLang(languageParam)
+                      ? `${t(`languages.${languageParam}`)} ${languageParam.toUpperCase()}`
+                      : t("filters.allLanguages")
+                  }`}
+                  onClick={() => onFilterChange("language", defaultLanguage)}
+                >
+                  {languageParam && isDemoContentLang(languageParam) ? (
+                    <span className={styles.filterTagFlag} aria-hidden="true">
+                      <Flag locale={languageParam as AppLocale} />
+                    </span>
+                  ) : null}
+                  <span className={styles.filterTagText}>
+                    {languageParam && isDemoContentLang(languageParam)
+                      ? `${t(`languages.${languageParam}`)} · ${languageParam.toUpperCase()}`
+                      : t("filters.allLanguages")}
                   </span>
                   <span className={styles.filterTagClose} aria-hidden="true">
                     ×

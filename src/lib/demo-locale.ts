@@ -26,8 +26,11 @@ export const DEFAULT_DEMO_AGE_BAND = "";
 export const DEMO_CONTENT_LANGS = ["en", "fr", "ar", "es"] as const;
 export type DemoContentLang = (typeof DEMO_CONTENT_LANGS)[number];
 
-/** Empty string = all languages (no hard lang filter on search). */
-export const DEFAULT_DEMO_CONTENT_LANG = "";
+/** URL value for the catalog language filter when every language is allowed. */
+export const ALL_DEMO_CONTENT_LANG = "all";
+
+/** Empty string = all languages (no single-language hard filter). */
+export const ALL_DEMO_CONTENT_LANGS = "";
 
 export function isDemoAgeBand(value: string): value is AgeBand {
   return (DEMO_AGE_BANDS as readonly string[]).includes(value);
@@ -35,4 +38,19 @@ export function isDemoAgeBand(value: string): value is AgeBand {
 
 export function isDemoContentLang(value: string): value is DemoContentLang {
   return (DEMO_CONTENT_LANGS as readonly string[]).includes(value);
+}
+
+/** Missing URL param defaults to the site language. `all` means every language. */
+export function demoContentLangFromParam(
+  raw: string | null | undefined,
+  locale: string,
+): string {
+  if (raw === ALL_DEMO_CONTENT_LANG) return ALL_DEMO_CONTENT_LANGS;
+  if (raw && isDemoContentLang(raw)) return raw;
+  return demoLangForLocale(locale);
+}
+
+/** CSV sent as `favoriteLanguages` for the selected catalog language filter. */
+export function demoFavoriteLanguagesQuery(contentLang: string): string {
+  return contentLang || DEMO_CONTENT_LANGS.join(",");
 }

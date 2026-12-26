@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
       "favoriteLanguages",
       "variant",
     ],
-    /** Align with Redis Explore TTL (~5h); one layout per ageBand × site language. */
+    /** Align with Redis Explore TTL (~5h); one layout per ageBand × favorite languages. */
     revalidate: 1800,
   });
 }

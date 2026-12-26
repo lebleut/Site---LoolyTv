@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import type { AppPlaylist } from "@/lib/catalog-types";
 import {
   chosenPlaylistCover,
@@ -16,12 +17,31 @@ type Props = {
   onOpen: (playlist: AppPlaylist) => void;
 };
 
+function PlaylistGlyph() {
+  return (
+    <svg
+      className={styles.cardCoverCountIcon}
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="currentColor"
+        d="M3.5 6.25A.75.75 0 0 1 4.25 5.5h11.5a.75.75 0 0 1 0 1.5H4.25a.75.75 0 0 1-.75-.75Zm0 4.5A.75.75 0 0 1 4.25 10h11.5a.75.75 0 0 1 0 1.5H4.25a.75.75 0 0 1-.75-.75Zm0 4.5a.75.75 0 0 1 .75-.75h7.5a.75.75 0 0 1 0 1.5h-7.5a.75.75 0 0 1-.75-.75Zm13.1-1.7 4.4 2.7a.75.75 0 0 1 0 1.28l-4.4 2.7A.75.75 0 0 1 15.5 19.6v-5.4a.75.75 0 0 1 1.1-.65Z"
+      />
+    </svg>
+  );
+}
+
 export function PlaylistCard({ playlist, meta, onOpen }: Props) {
+  const t = useTranslations("demo");
   const mediaRef = useRef<HTMLDivElement>(null);
   const [thumb, setThumb] = useState(() => chosenPlaylistCover(playlist));
-  const subtitle =
-    meta ??
-    [playlist.channelTitle, `${playlist.videoCount} videos`].filter(Boolean).join(" · ");
+  const videoLabel = t("meta.videos", { count: playlist.videoCount });
+  const subtitle = meta ?? playlist.channelTitle;
+  const ariaLabel = [playlist.title, videoLabel].filter(Boolean).join(", ");
 
   useEffect(() => {
     setThumb(chosenPlaylistCover(playlist));
@@ -67,7 +87,7 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
       type="button"
       className={`${styles.card} ${styles.playlistCard}`}
       onClick={() => onOpen(playlist)}
-      aria-label={playlist.title}
+      aria-label={ariaLabel}
     >
       <div ref={mediaRef} className={styles.cardMedia}>
         <Image
@@ -79,11 +99,22 @@ export function PlaylistCard({ playlist, meta, onOpen }: Props) {
           className={styles.cardMediaImg}
           unoptimized
         />
+        <div className={styles.cardCoverScrim} aria-hidden="true" />
+        <span className={styles.cardCoverCount} aria-hidden="true">
+          <PlaylistGlyph />
+          <span>{playlist.videoCount}</span>
+        </span>
+        <p className={styles.cardCoverTitle} dir="auto" aria-hidden="true">
+          {playlist.title}
+        </p>
       </div>
-      <div className={styles.cardBody}>
-        <h3 className={styles.cardTitle}>{playlist.title}</h3>
-        <p className={styles.cardMeta}>{subtitle}</p>
-      </div>
+      {subtitle ? (
+        <div className={styles.cardBody}>
+          <p className={styles.cardMeta} dir="auto">
+            {subtitle}
+          </p>
+        </div>
+      ) : null}
     </button>
   );
 }

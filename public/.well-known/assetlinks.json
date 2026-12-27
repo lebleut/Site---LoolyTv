@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.loolytv.app",
+      "sha256_cert_fingerprints": [
+        "2C:99:E9:3E:1C:7F:D2:91:5D:EC:58:87:0B:B4:1E:0D:E5:F8:06:26:5F:BB:B4:E5:15:CB:6D:66:1A:99:F4:6A",
+        "15:19:71:EE:66:1B:9E:6A:FD:91:43:32:B7:2A:29:FF:F6:93:30:FA:5D:74:81:78:19:E6:16:25:E6:EB:87:E9",
+        "C6:FD:EE:42:08:AE:D9:DF:84:17:A9:C4:77:03:25:15:FC:F8:15:C2:C3:26:96:B3:DC:C0:0D:95:33:D1:3E:18"
+      ]
+    }
+  }
+]

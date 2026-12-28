@@ -99,8 +99,6 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
         scrollLeft: track.scrollLeft,
         moved: false,
       };
-      // Capture immediately so a drag that starts on a card image still reaches the track.
-      track.setPointerCapture(event.pointerId);
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -112,6 +110,12 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
         if (Math.abs(delta) < DRAG_THRESHOLD_PX) return;
         drag.moved = true;
         track.classList.add(styles.dragging);
+        // Capture only after a real drag so a plain click still reaches the card.
+        try {
+          track.setPointerCapture(event.pointerId);
+        } catch {
+          // The rail can still scroll while the pointer stays over the track.
+        }
       }
 
       event.preventDefault();
@@ -122,12 +126,11 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
       const drag = dragRef.current;
       if (drag.pointerId !== event.pointerId) return;
 
-      if (track.hasPointerCapture(event.pointerId)) {
-        track.releasePointerCapture(event.pointerId);
-      }
-
       if (drag.moved) {
         track.classList.remove(styles.dragging);
+        if (track.hasPointerCapture(event.pointerId)) {
+          track.releasePointerCapture(event.pointerId);
+        }
         updateScrollEdges();
       }
 

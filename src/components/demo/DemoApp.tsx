@@ -107,6 +107,7 @@ export function DemoApp() {
   const sortParam = (searchParams.get("sort") as PlaylistSort | null) ?? "relevance";
   const pageParam = Math.max(1, Math.floor(Number(searchParams.get("page") ?? "1")) || 1);
   const playlistParam = searchParams.get("playlist") ?? "";
+  const [openPlaylistId, setOpenPlaylistId] = useState(playlistParam);
 
   const [queryInput, setQueryInput] = useState(qParam);
   const [home, setHome] = useState<ExploreHomeResponse | null>(null);
@@ -131,6 +132,7 @@ export function DemoApp() {
   const loadMorePendingRef = useRef(false);
   const debounceRef = useRef<number | null>(null);
   const openedRef = useRef(false);
+  const playlistPushedRef = useRef(false);
 
   const isSearching =
     qParam.trim().length >= MIN_SEARCH_LENGTH || topicParam.trim().length > 0;
@@ -176,22 +178,52 @@ export function DemoApp() {
     [pathname, router, searchParams],
   );
 
+  const playlistHref = useCallback((playlistId: string | null) => {
+    const params = new URLSearchParams(window.location.search);
+    if (playlistId) params.set("playlist", playlistId);
+    else params.delete("playlist");
+    const qs = params.toString();
+    return qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+  }, []);
+
+  // Update the URL without a Next navigation so the catalog behind the dialog stays mounted.
   const openPlaylist = useCallback(
     (playlist: AppPlaylist) => {
-      replaceParams({ playlist: playlist.id });
+      playlistPushedRef.current = true;
+      setOpenPlaylistId(playlist.id);
+      window.history.pushState({ loolyPlaylist: playlist.id }, "", playlistHref(playlist.id));
     },
-    [replaceParams],
+    [playlistHref],
   );
 
   const closePlaylist = useCallback(() => {
-    replaceParams({ playlist: null });
-  }, [replaceParams]);
+    setOpenPlaylistId("");
+    if (playlistPushedRef.current) {
+      playlistPushedRef.current = false;
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(window.history.state, "", playlistHref(null));
+  }, [playlistHref]);
 
   useEffect(() => {
     if (openedRef.current) return;
     openedRef.current = true;
     trackEvent("demo_open", { locale });
   }, [locale]);
+
+  useEffect(() => {
+    setOpenPlaylistId(playlistParam);
+  }, [playlistParam]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      playlistPushedRef.current = false;
+      setOpenPlaylistId(new URLSearchParams(window.location.search).get("playlist") ?? "");
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
 
   useEffect(() => {
     setQueryInput(qParam);
@@ -741,9 +773,9 @@ export function DemoApp() {
           </div>
         </div>
       ) : null}
-      {playlistParam ? (
+      {openPlaylistId ? (
         <PlaylistDialog
-          playlistId={playlistParam}
+          playlistId={openPlaylistId}
           country=""
           onClose={closePlaylist}
         />

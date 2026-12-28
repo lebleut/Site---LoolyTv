@@ -47,6 +47,18 @@ import styles from "./demo.module.css";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const MIN_SEARCH_LENGTH = 2;
+const SEARCH_PAGE_SIZE = 15;
+
+function mergePlaylists(prev: AppPlaylist[], next: AppPlaylist[]): AppPlaylist[] {
+  const seen = new Set(prev.map((playlist) => playlist.id));
+  const merged = [...prev];
+  for (const playlist of next) {
+    if (seen.has(playlist.id)) continue;
+    seen.add(playlist.id);
+    merged.push(playlist);
+  }
+  return merged;
+}
 
 function buildBaseQuery(
   locale: string,
@@ -92,7 +104,7 @@ export function DemoApp() {
   const languageParam = demoContentLangFromParam(searchParams.get("language"), locale);
   const defaultLanguage = demoLangForLocale(locale);
   const sortParam = (searchParams.get("sort") as PlaylistSort | null) ?? "relevance";
-  const pageParam = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+  const pageParam = Math.max(1, Math.floor(Number(searchParams.get("page") ?? "1")) || 1);
   const playlistParam = searchParams.get("playlist") ?? "";
 
   const [queryInput, setQueryInput] = useState(qParam);
@@ -101,7 +113,8 @@ export function DemoApp() {
   const [topicEntries, setTopicEntries] = useState<ExploreUniverseItem[]>([]);
   const [topics, setTopics] = useState<CatalogTopicsResponse | null>(null);
   const [searchResults, setSearchResults] = useState<AppPlaylist[]>([]);
-  const [searchTotal, setSearchTotal] = useState(0);
+  const [hasMoreResults, setHasMoreResults] = useState(false);
+  const [searchRetry, setSearchRetry] = useState(0);
   const [loadingHome, setLoadingHome] = useState(true);
   const [loadingSearch, setLoadingSearch] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -113,6 +126,8 @@ export function DemoApp() {
   } | null>(null);
 
   const searchAbortRef = useRef<AbortController | null>(null);
+  const loadedSearchRef = useRef<{ key: string; page: number } | null>(null);
+  const loadMorePendingRef = useRef(false);
   const debounceRef = useRef<number | null>(null);
   const openedRef = useRef(false);
 
@@ -241,9 +256,12 @@ export function DemoApp() {
   }, [ageParam, languageParam, locale, topicParam]);
 
   useEffect(() => {
+    loadMorePendingRef.current = false;
     if (!isSearching) {
+      loadedSearchRef.current = null;
       setSearchResults([]);
-      setSearchTotal(0);
+      setHasMoreResults(false);
+      setLoadingSearch(false);
       setResultsAnnouncement("");
       return;
     }
@@ -261,19 +279,36 @@ export function DemoApp() {
       });
       params.set("q", qParam.trim());
       params.set("sort", sortParam);
-      params.set("page", String(pageParam));
-      params.set("pageSize", "15");
+      params.set("pageSize", String(SEARCH_PAGE_SIZE));
       if (topicParam) params.set("topic", topicParam);
 
-      try {
-        const data = (await fetchDemoSearch(params.toString(), {
-          signal: controller.signal,
-        })) as PlaylistSearchResponse;
+      const key = params.toString();
+      const loaded = loadedSearchRef.current;
+      const append = loaded?.key === key && loaded.page < pageParam;
+      const startPage = append ? loaded.page + 1 : 1;
 
-        setSearchResults((prev) =>
-          pageParam > 1 ? [...prev, ...data.items] : data.items,
+      try {
+        let fetched: AppPlaylist[] = [];
+        let data: PlaylistSearchResponse;
+        let page = startPage;
+        for (;;) {
+          params.set("page", String(page));
+          data = (await fetchDemoSearch(params.toString(), {
+            signal: controller.signal,
+          })) as PlaylistSearchResponse;
+          fetched = mergePlaylists(fetched, data.items);
+          const exhausted =
+            data.items.length === 0 || page * SEARCH_PAGE_SIZE >= data.total;
+          if (page >= pageParam || exhausted) break;
+          page += 1;
+        }
+        if (controller.signal.aborted) return;
+
+        loadedSearchRef.current = { key, page: pageParam };
+        setSearchResults((prev) => (append ? mergePlaylists(prev, fetched) : fetched));
+        setHasMoreResults(
+          data.items.length > 0 && pageParam * SEARCH_PAGE_SIZE < data.total,
         );
-        setSearchTotal(data.total);
         setResultsAnnouncement(t("resultsCount", { count: data.total }));
         trackEvent("demo_search", {
           query_length: qParam.trim().length,
@@ -300,6 +335,7 @@ export function DemoApp() {
     locale,
     pageParam,
     qParam,
+    searchRetry,
     sortParam,
     t,
     topicParam,
@@ -618,13 +654,24 @@ export function DemoApp() {
               </div>
             )}
 
-            {searchResults.length < searchTotal ? (
+            {hasMoreResults ? (
               <div className={styles.loadMore}>
                 <button
                   type="button"
                   className="btn btn-secondary"
                   disabled={loadingSearch}
-                  onClick={() => replaceParams({ page: String(pageParam + 1) })}
+                  onClick={() => {
+                    if (loadMorePendingRef.current) return;
+                    loadMorePendingRef.current = true;
+                    // Retry the current page when its previous request failed.
+                    const loadedPage = loadedSearchRef.current?.page ?? 0;
+                    if (loadedPage < pageParam) {
+                      loadMorePendingRef.current = false;
+                      setSearchRetry((n) => n + 1);
+                      return;
+                    }
+                    replaceParams({ page: String(pageParam + 1) });
+                  }}
                 >
                   {loadingSearch ? t("loadingMore") : t("loadMore")}
                 </button>

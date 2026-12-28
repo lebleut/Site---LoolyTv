@@ -51,6 +51,7 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
   const locale = useLocale();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const overlayRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const dialogHeadRef = useRef<HTMLDivElement>(null);
@@ -61,6 +62,27 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
   const [activeVideo, setActiveVideo] = useState<AppVideo | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    const viewport = window.visualViewport;
+    if (!overlay || !viewport) return;
+
+    // Chrome Android can lay out a fixed overlay against the large viewport,
+    // which clips the top of the dialog while the browser bar is visible.
+    const syncOverlayToVisualViewport = () => {
+      overlay.style.top = `${viewport.offsetTop}px`;
+      overlay.style.height = `${viewport.height}px`;
+    };
+
+    syncOverlayToVisualViewport();
+    viewport.addEventListener("resize", syncOverlayToVisualViewport);
+    viewport.addEventListener("scroll", syncOverlayToVisualViewport);
+    return () => {
+      viewport.removeEventListener("resize", syncOverlayToVisualViewport);
+      viewport.removeEventListener("scroll", syncOverlayToVisualViewport);
+    };
+  }, []);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -213,7 +235,7 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
   }, [activeVideo]);
 
   return (
-    <div className={styles.overlay} role="presentation" onClick={onClose}>
+    <div ref={overlayRef} className={styles.overlay} role="presentation" onClick={onClose}>
       <div
         ref={dialogRef}
         className={styles.dialog}

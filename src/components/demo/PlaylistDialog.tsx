@@ -165,8 +165,8 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
     : "";
 
   const playlistTopics = useMemo(
-    () => resolvePlaylistTopics(playlist?.topics, topicCatalog),
-    [playlist?.topics, topicCatalog],
+    () => resolvePlaylistTopics(playlist?.ownTopics, topicCatalog),
+    [playlist?.ownTopics, topicCatalog],
   );
 
   const visibleVideos = videos.slice(0, WEB_PREVIEW_VIDEO_LIMIT);

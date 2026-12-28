@@ -281,7 +281,10 @@ export function DemoApp() {
       params.set("q", qParam.trim());
       params.set("sort", sortParam);
       params.set("pageSize", String(SEARCH_PAGE_SIZE));
-      if (topicParam) params.set("topic", topicParam);
+      if (topicParam) {
+        params.set("topic", topicParam);
+        params.set("topicMatch", "own");
+      }
 
       const key = params.toString();
       const loaded = loadedSearchRef.current;

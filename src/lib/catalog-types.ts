@@ -15,8 +15,9 @@ export type AppPlaylist = {
   thumbnail?: string | null;
   language?: string | null;
   ageBands?: AgeBand[];
-  /** Topics assigned directly to the playlist; empty when topics are inherited. */
+  /** Topics assigned directly to the playlist. */
   ownTopics?: string[];
+  /** Playlist topics; same as `ownTopics` (no channel inheritance). */
   topics?: string[];
   avgDurationSeconds?: number | null;
   nonMadeForKidsCount?: number;

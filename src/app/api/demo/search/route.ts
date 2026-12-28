@@ -6,6 +6,7 @@ export async function GET(request: NextRequest) {
     allowedParams: [
       "q",
       "topic",
+      "topicMatch",
       "ageBands",
       "lang",
       "prefLang",

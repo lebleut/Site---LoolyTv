@@ -1,16 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { AppPlaylist, CatalogTopicsResponse } from "@/lib/catalog-types";
 import { resolvePlaylistTopics } from "@/lib/demo-topic-style";
 import { upgradeThumbnail } from "@/lib/demo-thumbnail";
-import {
-  chosenPlaylistCover,
-  playlistCoverFallback,
-  resolvePlaylistCover,
-} from "@/lib/playlist-cover";
 import styles from "./demo.module.css";
 
 type Props = {
@@ -42,8 +36,7 @@ function PlaylistGlyph() {
 
 export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Props) {
   const t = useTranslations("demo");
-  const mediaRef = useRef<HTMLDivElement>(null);
-  const [thumb, setThumb] = useState(() => chosenPlaylistCover(playlist));
+  const thumb = playlist.thumbnail?.trim() || "/brand/logo.png";
   const videoLabel = t("meta.videos", { count: playlist.videoCount });
   const channelName = (meta ?? playlist.channelTitle)?.trim() || null;
   const channelAvatar = upgradeThumbnail(playlist.channelThumbnail, "hq");
@@ -55,45 +48,6 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
     .filter(Boolean)
     .join(", ");
 
-  useEffect(() => {
-    setThumb(chosenPlaylistCover(playlist));
-    const node = mediaRef.current;
-    if (!node) return;
-
-    let cancelled = false;
-    const load = () => {
-      resolvePlaylistCover(playlist)
-        .then((next) => {
-          if (!cancelled) setThumb(next);
-        })
-        .catch(() => {
-          if (!cancelled) setThumb(playlistCoverFallback(playlist));
-        });
-    };
-
-    if (typeof IntersectionObserver === "undefined") {
-      load();
-      return () => {
-        cancelled = true;
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          load();
-        }
-      },
-      { rootMargin: "120px" },
-    );
-    observer.observe(node);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-    };
-  }, [playlist.id, playlist.thumbnail, playlist.coverThumbnails]);
-
   return (
     <button
       type="button"
@@ -101,7 +55,7 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
       onClick={() => onOpen(playlist)}
       aria-label={ariaLabel}
     >
-      <div ref={mediaRef} className={styles.cardMedia}>
+      <div className={styles.cardMedia}>
         <Image
           src={thumb}
           alt=""

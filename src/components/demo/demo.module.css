@@ -3,13 +3,84 @@
 }
 
 .intro {
-  max-width: 42rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
-.intro p {
+.intro > p {
   color: var(--color-muted);
-  margin: 0.5rem 0 0;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.introTitleRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.introTitleRow h1 {
+  margin: 0;
+}
+
+.introHelp {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.introHelp:hover,
+.introHelp[aria-expanded="true"] {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.introHelp:focus-visible {
+  border-radius: 50%;
+}
+
+.introTooltip {
+  position: absolute;
+  inset-block-start: calc(100% + 0.6rem);
+  inset-inline-start: 0;
+  z-index: 50;
+  display: grid;
+  gap: 0.65rem;
+  width: min(34rem, 100%);
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+}
+
+.introTooltip p {
+  margin: 0;
+}
+
+.introTooltipOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
 }
 
 .toolbar {

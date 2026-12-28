@@ -43,6 +43,7 @@ import { PlaylistDialog } from "./PlaylistDialog";
 import { PreviewPlayer } from "./PreviewPlayer";
 import { UniverseCard } from "./UniverseCard";
 import { DemoCta } from "./DemoCta";
+import { DemoIntro } from "./DemoIntro";
 import styles from "./demo.module.css";
 
 const SEARCH_DEBOUNCE_MS = 350;
@@ -383,13 +384,7 @@ export function DemoApp() {
   return (
     <div className={styles.wrap}>
       <div className="container">
-        <div className={styles.intro}>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1>{t("title")}</h1>
-          <p>{t("subtitle")}</p>
-          <p>{t("curationNote")}</p>
-          <p>{t("parentNote")}</p>
-        </div>
+        <DemoIntro />
 
         <div className={styles.toolbar}>
           <div className={styles.searchRow}>

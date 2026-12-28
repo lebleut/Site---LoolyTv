@@ -1132,7 +1132,8 @@
   gap: 0.4rem;
 }
 
-.shortTag {
+.shortTag,
+.mfkTag {
   display: inline-block;
   font-style: normal;
   font-weight: 700;
@@ -1142,6 +1143,10 @@
   border-radius: 999px;
   color: #0f172a;
   background: #fde68a;
+}
+
+.mfkTag {
+  background: #e2e8f0;
 }
 
 .playerWrap {

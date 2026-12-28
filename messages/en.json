@@ -261,6 +261,7 @@
     "close": "Close",
     "noVideos": "No previewable videos in this playlist for your region.",
     "videoTagShort": "Short",
+    "videoTagNotMfk": "Not Made for Kids",
     "playlistTopics": "Playlist topics",
     "browseTopic": "Browse {topic}",
     "playlistPreviewLimit": "Showing {shown} of {total} videos — web preview only. Join the pre-tester list for the full playlist in the app.",

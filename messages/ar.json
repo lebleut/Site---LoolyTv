@@ -261,6 +261,7 @@
     "close": "إغلاق",
     "noVideos": "لا توجد فيديوهات قابلة للمعاينة في هذه القائمة لمنطقتك.",
     "videoTagShort": "Short",
+    "videoTagNotMfk": "ليست Made for Kids",
     "playlistTopics": "مواضيع القائمة",
     "browseTopic": "تصفح {topic}",
     "playlistPreviewLimit": "عرض {shown} من {total} فيديو — معاينة على الويب فقط. انضم لقائمة المختبرين للقائمة الكاملة في التطبيق.",

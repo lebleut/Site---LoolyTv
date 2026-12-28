@@ -43,9 +43,7 @@ function topicBrowseHref(
 }
 
 function isPlayableVideo(video: AppVideo): boolean {
-  if (video.embedBlocked) return false;
-  if (video.madeForKids === false) return false;
-  return true;
+  return !video.embedBlocked;
 }
 
 export function PlaylistDialog({ playlistId, country, onClose }: Props) {
@@ -326,6 +324,9 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
                       <span className={styles.videoMeta}>
                         {video.isShort ? (
                           <em className={styles.shortTag}>{t("videoTagShort")}</em>
+                        ) : null}
+                        {video.madeForKids === false ? (
+                          <em className={styles.mfkTag}>{t("videoTagNotMfk")}</em>
                         ) : null}
                         {formatDuration(video.duration)}
                       </span>

@@ -60,6 +60,7 @@ export function HorizontalRow({
                 sizes="(max-width: 720px) 72vw, 16rem"
                 className={styles.cardMediaImg}
                 unoptimized
+                draggable={false}
               />
             </div>
             <div className={styles.cardBody}>

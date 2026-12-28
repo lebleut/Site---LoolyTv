@@ -64,6 +64,7 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
           sizes="(max-width: 720px) 72vw, (max-width: 1024px) 32vw, 16rem"
           className={styles.cardMediaImg}
           unoptimized
+          draggable={false}
         />
         <div className={styles.cardCoverScrim} aria-hidden="true" />
         <span className={styles.cardCoverCount} aria-hidden="true">
@@ -103,6 +104,7 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
               height={48}
               className={styles.playlistCardAvatar}
               unoptimized
+              draggable={false}
             />
           ) : null}
           <p className={styles.playlistCardChannel} dir="auto">

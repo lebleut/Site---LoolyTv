@@ -99,6 +99,8 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
         scrollLeft: track.scrollLeft,
         moved: false,
       };
+      // Capture immediately so a drag that starts on a card image still reaches the track.
+      track.setPointerCapture(event.pointerId);
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -110,7 +112,6 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
         if (Math.abs(delta) < DRAG_THRESHOLD_PX) return;
         drag.moved = true;
         track.classList.add(styles.dragging);
-        track.setPointerCapture(event.pointerId);
       }
 
       event.preventDefault();
@@ -121,15 +122,21 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
       const drag = dragRef.current;
       if (drag.pointerId !== event.pointerId) return;
 
+      if (track.hasPointerCapture(event.pointerId)) {
+        track.releasePointerCapture(event.pointerId);
+      }
+
       if (drag.moved) {
         track.classList.remove(styles.dragging);
-        if (track.hasPointerCapture(event.pointerId)) {
-          track.releasePointerCapture(event.pointerId);
-        }
         updateScrollEdges();
       }
 
       drag.pointerId = -1;
+    };
+
+    // Card thumbnails are native drag sources; that gesture would cancel the rail drag.
+    const onDragStart = (event: DragEvent) => {
+      event.preventDefault();
     };
 
     // A drag that ends over a card must not trigger that card's click.
@@ -145,6 +152,7 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
     track.addEventListener("pointerup", endDrag);
     track.addEventListener("pointercancel", endDrag);
     track.addEventListener("click", onClickCapture, true);
+    track.addEventListener("dragstart", onDragStart);
 
     return () => {
       track.removeEventListener("pointerdown", onPointerDown);
@@ -152,6 +160,7 @@ export function DemoSlider({ title, ariaLabel, actionLabel, onAction, children }
       track.removeEventListener("pointerup", endDrag);
       track.removeEventListener("pointercancel", endDrag);
       track.removeEventListener("click", onClickCapture, true);
+      track.removeEventListener("dragstart", onDragStart);
     };
   }, [updateScrollEdges]);
 

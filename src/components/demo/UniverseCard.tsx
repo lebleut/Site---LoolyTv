@@ -31,6 +31,7 @@ export function UniverseCard({ item }: Props) {
             sizes="(max-width: 720px) 72vw, (max-width: 1024px) 32vw, 14rem"
             className={styles.universeCardImg}
             unoptimized
+            draggable={false}
           />
         ) : null}
       </div>

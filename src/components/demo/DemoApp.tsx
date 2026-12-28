@@ -48,7 +48,7 @@ import styles from "./demo.module.css";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const MIN_SEARCH_LENGTH = 2;
-const SEARCH_PAGE_SIZE = 15;
+const SEARCH_PAGE_SIZE = 16;
 
 function mergePlaylists(prev: AppPlaylist[], next: AppPlaylist[]): AppPlaylist[] {
   const seen = new Set(prev.map((playlist) => playlist.id));

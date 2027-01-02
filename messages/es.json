@@ -463,6 +463,7 @@
     "suggestPlaceholder": "Enlace de lista o canal",
     "suggestSend": "Enviar la sugerencia",
     "suggestThanks": "Gracias. Revisaremos esta sugerencia.",
-    "searching": "Buscando…"
+    "searching": "Buscando…",
+    "loadingMore": "Cargando más listas…"
   }
 }

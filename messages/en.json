@@ -463,6 +463,7 @@
     "suggestPlaceholder": "Playlist or channel link",
     "suggestSend": "Send the suggestion",
     "suggestThanks": "Thank you. We will look at this suggestion.",
-    "searching": "Searching…"
+    "searching": "Searching…",
+    "loadingMore": "Loading more playlists…"
   }
 }

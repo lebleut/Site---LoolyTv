@@ -32,6 +32,15 @@
   font-family: var(--body);
   background: var(--sky);
 }
+/* Public pages paint headings and links with a dark ink. Kids pages sit on ground and sky, so they keep the surrounding text color. */
+.paper-root h1,
+.paper-root h2,
+.paper-root h3,
+.paper-root .brand,
+.paper-root a,
+.paper-root a:hover {
+  color: inherit;
+}
 .paper-root[data-time="night"],
 html[data-time="night"] .paper-root {
   --sky: #252c72;
@@ -76,6 +85,7 @@ html[data-input="remote"] .paper-root :focus {
   border-radius: var(--r);
   background: var(--red);
   color: #fff;
+  gap: 0.55rem;
   font: 700 1.1rem/1.2 var(--body);
   box-shadow: 0 0.3rem 0 var(--red-d);
   cursor: pointer;
@@ -148,7 +158,7 @@ html[data-input="remote"] .paper-root :focus {
 .paper-card-meta {
   display: block;
   font-size: 0.85rem;
-  opacity: 0.85;
+  color: inherit;
 }
 .paper-card:focus-visible,
 .paper-card:focus {
@@ -456,6 +466,7 @@ html[data-kind="app"] body {
 .dock > a:not(.avatar) {
   display: grid;
   justify-items: center;
+  gap: 0.15rem;
   padding: 0.55rem 0.2rem;
   margin-top: 0.35rem;
   border-radius: var(--r);
@@ -465,6 +476,10 @@ html[data-kind="app"] body {
   line-height: 1.15;
   color: inherit;
   text-decoration: none;
+}
+.dock .paper-ico {
+  width: 1.7rem;
+  height: 1.7rem;
 }
 .dock [aria-current] { background: var(--sun); color: var(--ink); }
 .avatar {
@@ -516,12 +531,47 @@ html[data-kind="app"] body {
 }
 .paper-stage-card img { display: block; width: 100%; height: auto; }
 .paper-rails { padding: 0.4rem 2.2rem 3rem; }
-.paper-page { padding: 1.6rem 2.2rem 2.5rem; }
+.paper-page { padding: 1.6rem var(--pad, 2.2rem) 2.5rem; }
 .paper-page h1, .paper-page-h h1 {
   margin: 0 0 1rem;
   font-family: var(--display);
   font-weight: 400;
   font-size: 2.4rem;
+}
+.paper-detail .paper-d-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 1.8rem;
+}
+.paper-d-img {
+  display: block;
+  width: 21rem;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border: 0.4rem solid #fff;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: var(--drop);
+}
+.paper-detail h1 {
+  margin: 0;
+  font-size: 2.3rem;
+}
+.paper-detail .paper-d-top p {
+  margin: 0.4rem 0 1rem;
+  font-weight: 500;
+}
+.paper-quiet {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+}
+.paper-quiet a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .paper-page-h { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
 .paper-empty { padding-top: 2rem; }
@@ -585,8 +635,29 @@ html[data-kind="app"] body {
   box-shadow: var(--drop);
 }
 .paper-report { display: grid; gap: 0.7rem; }
-.paper-eps { padding: 0; list-style: none; display: grid; gap: 0.6rem; }
-.paper-eps a { color: inherit; }
+.paper-eps {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: 1.5rem 1.2rem;
+}
+.paper-eps a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r);
+}
+.paper-eps a:focus-visible,
+html[data-input="remote"] .paper-eps a:focus {
+  outline: none;
+  box-shadow: none;
+}
+.paper-eps a:focus-visible .paper-thumb,
+html[data-input="remote"] .paper-eps a:focus .paper-thumb {
+  outline: 0.32rem solid var(--focus);
+  box-shadow: 0 0 0 0.55rem var(--ink), 0 1rem 0 0.1rem rgba(10, 16, 50, 0.35);
+}
 .paper-player-open {
   position: fixed;
   inset: 0;
@@ -788,6 +859,45 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
   border-radius: var(--r);
 }
 @media (max-width: 900px) and (orientation: portrait) {
+  .paper-app {
+    --pad: 1.1rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .dock {
+    order: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.3rem 0.3rem max(0.3rem, env(safe-area-inset-bottom));
+  }
+  .dock > a:not(.avatar) {
+    flex: 1;
+    margin-top: 0;
+    min-height: 3.1rem;
+    align-content: center;
+  }
+  .dock .avatar { display: none; }
+  .paper-view { min-height: 0; }
+  .paper-page { padding: 1rem var(--pad) 1.4rem; }
+  .paper-detail .paper-d-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+  }
+  .paper-d-img { width: 100%; }
+  .paper-detail h1 { font-size: 1.9rem; }
+  .paper-detail .paper-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .paper-detail .paper-actions .paper-btn { width: 100%; }
+  .paper-eps {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 0.9rem;
+  }
   .paper-search, .paper-sheets, .paper-stage { grid-template-columns: 1fr; }
   .paper-player-open {
     grid-template-columns: 1fr;
@@ -867,6 +977,14 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
     margin-top: 0.15rem;
     padding: 0.3rem 0.15rem;
   }
+  .dock .paper-ico {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .paper-detail .paper-d-top { gap: 1.1rem; margin-bottom: 1rem; }
+  .paper-d-img { width: min(16rem, 38vw); }
+  .paper-detail h1 { font-size: 1.7rem; }
+  .paper-eps { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1rem 0.8rem; }
   .avatar {
     width: 2.6rem;
     height: 2.6rem;

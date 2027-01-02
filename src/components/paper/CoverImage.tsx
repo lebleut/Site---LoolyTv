@@ -3,12 +3,16 @@
 /** YouTube returns a 120 px placeholder when a cover is gone. */
 export function CoverImage({
   src,
+  srcSet,
+  sizes,
   fallback,
   width,
   height,
   className,
 }: {
   src: string;
+  srcSet?: string;
+  sizes?: string;
   fallback?: string | null;
   width: number;
   height: number;
@@ -18,6 +22,8 @@ export function CoverImage({
     <img
       className={className}
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
       alt=""
       width={width}
       height={height}

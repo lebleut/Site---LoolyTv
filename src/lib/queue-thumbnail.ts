@@ -8,6 +8,14 @@ const THUMB_WIDTHS = [
 export const QUEUE_THUMB_SIZES =
   "(max-height: 500px) and (orientation: landscape) 5.4rem, 7.2rem";
 
+/** Playlist cover beside the title, or full width when the page stacks. */
+export const COVER_THUMB_SIZES =
+  "(max-width: 900px) and (orientation: portrait) 92vw, (max-height: 500px) and (orientation: landscape) 38vw, 21rem";
+
+/** Episode cards follow the playlist grid column width. */
+export const EPISODE_THUMB_SIZES =
+  "(max-width: 900px) and (orientation: portrait) 46vw, (max-height: 500px) and (orientation: landscape) 28vw, 14rem";
+
 export function queueThumbnail(youtubeId: string, thumbnail?: string | null) {
   const id = youtubeId.trim();
   const fallback = id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : "";

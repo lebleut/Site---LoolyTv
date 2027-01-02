@@ -91,17 +91,9 @@ export default async function LocaleLayout({ children, params }: Props) {
         logo: `${SITE_URL}/brand/logo.png`,
       },
       {
-        "@type": "SoftwareApplication",
+        "@type": "WebSite",
         name: "LoolyTv",
-        applicationCategory: "EntertainmentApplication",
-        operatingSystem: "Android",
-        description:
-          "Curated Made-for-Kids video catalog for families on Android phone, tablet, and TV.",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
+        url: SITE_URL,
       },
     ],
   };

@@ -1,8 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { languageAlternates, localizedUrl } from "@/lib/locale-url";
-import { Reveal } from "@/components/Reveal";
-import styles from "./faq.module.css";
+import { pageOpenGraph } from "@/lib/og";
 
 const FAQ_KEYS = [
   "what",
@@ -22,13 +21,16 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "faqPage" });
+  const title = `${t("title")} · LoolyTv`;
+  const url = localizedUrl(locale, "/faq");
   return {
-    title: `${t("title")} · LoolyTv`,
+    title,
     description: t("subtitle"),
     alternates: {
-      canonical: localizedUrl(locale, "/faq"),
+      canonical: url,
       languages: languageAlternates("/faq"),
     },
+    openGraph: pageOpenGraph(title, t("subtitle"), url),
   };
 }
 
@@ -51,43 +53,23 @@ export default async function FaqPage({ params }: Props) {
   };
 
   return (
-    <section className={`section ${styles.wrap}`}>
-      <div className="container">
-        <div className={`section-head ${styles.head}`}>
-          <p className="eyebrow">{t("eyebrow")}</p>
-          <h1>{t("title")}</h1>
-          <p>{t("subtitle")}</p>
-        </div>
-
-        <div className={styles.list}>
+    <section className="paper-sec paper">
+      <div className="paper-wrap">
+        <h1>{t("title")}</h1>
+        <p>{t("subtitle")}</p>
+        <div className="paper-faq">
           {FAQ_KEYS.map((key, index) => (
-            <Reveal key={key} delay={index * 60}>
-              <details
-                className={styles.item}
-                name="faq"
-                open={index === 0}
-                id={`faq-${key}`}
-              >
-                <summary className={styles.summary}>
-                  <span className={styles.question}>{t(`items.${key}.q`)}</span>
-                  <span className={styles.mark} aria-hidden="true" />
-                </summary>
-                <p className={styles.answer}>{t(`items.${key}.a`)}</p>
-              </details>
-            </Reveal>
+            <details key={key} open={index === 0} id={`faq-${key}`}>
+              <summary>{t(`items.${key}.q`)}</summary>
+              <p>{t(`items.${key}.a`)}</p>
+            </details>
           ))}
         </div>
-
-        <p className={styles.contact}>
-          {t("contactPrompt")}{" "}
-          <Link href="/contact">{t("contactLink")}</Link>
+        <p>
+          {t("contactPrompt")} <Link href="/contact">{t("contactLink")}</Link>
         </p>
       </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </section>
   );
 }

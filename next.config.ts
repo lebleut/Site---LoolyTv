@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   output: "standalone",
   allowedDevOrigins: lanDevOrigins(),
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       { source: "/en", destination: "/", permanent: true },

@@ -12,5 +12,7 @@ export function kidVideos(videos: AppVideo[]): AppVideo[] {
 /** A playlist with no remaining kid video must not appear as a card. */
 export function playlistHasKidVideo(playlist: AppPlaylist, videos: AppVideo[]): boolean {
   if (videos.length > 0) return kidVideos(videos).length > 0;
-  return (playlist.madeForKidsCount ?? 0) > 0 && (playlist.playableCount ?? playlist.videoCount) > 0;
+  // Older catalog payloads omit the count. Keep a playlist that still has playable videos.
+  if (playlist.madeForKidsCount == null) return (playlist.playableCount ?? playlist.videoCount) > 0;
+  return playlist.madeForKidsCount > 0 && (playlist.playableCount ?? playlist.videoCount) > 0;
 }

@@ -1,20 +1,23 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ContactForm } from "@/components/ContactForm";
 import { languageAlternates, localizedUrl } from "@/lib/locale-url";
-import styles from "./contact.module.css";
+import { pageOpenGraph } from "@/lib/og";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contactPage" });
+  const title = `${t("title")} · LoolyTv`;
+  const url = localizedUrl(locale, "/contact");
   return {
-    title: `${t("title")} · LoolyTv`,
+    title,
     description: t("subtitle"),
     alternates: {
-      canonical: localizedUrl(locale, "/contact"),
+      canonical: url,
       languages: languageAlternates("/contact"),
     },
+    openGraph: pageOpenGraph(title, t("subtitle"), url),
   };
 }
 
@@ -24,12 +27,10 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations("contactPage");
 
   return (
-    <section className={`section ${styles.wrap}`}>
-      <div className="container">
-        <div className="section-head">
-          <h1>{t("title")}</h1>
-          <p>{t("subtitle")}</p>
-        </div>
+    <section className="paper-sec paper">
+      <div className="paper-wrap paper-contact">
+        <h1>{t("title")}</h1>
+        <p>{t("subtitle")}</p>
         <ContactForm />
       </div>
     </section>

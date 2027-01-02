@@ -1,3 +1,5 @@
+import { Link } from "@/i18n/navigation";
+
 type Props = {
   href: string;
   label: string;
@@ -7,8 +9,8 @@ type Props = {
 
 export function TopicTile({ href, label, tone = 0, focusKey }: Props) {
   return (
-    <a className={`paper-topic c${tone}`} href={href} data-f="" data-k={focusKey}>
+    <Link className={`paper-topic c${tone}`} href={href} data-f="" data-k={focusKey}>
       {label}
-    </a>
+    </Link>
   );
 }

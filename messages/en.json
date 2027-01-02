@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "LoolyTv — Curated kids TV, coming soon",
-    "description": "LoolyTv is a curated Made-for-Kids video catalog for families on Android phone, tablet, and Android TV. Join the pre-launch tester list."
+    "title": "Kids' TV in your browser, free and reviewed | LoolyTv",
+    "description": "Reviewed cartoons, songs and learning playlists for ages 2 to 12. Watch on TV, tablet or computer. No account, nothing to install."
   },
   "nav": {
     "home": "Home",
     "features": "Features",
     "how": "How it works",
     "parents": "For parents",
-    "waitlist": "Pre-test",
+    "waitlist": "App",
     "demo": "Try the catalog",
     "faq": "FAQ",
     "contact": "Contact",
@@ -20,7 +20,7 @@
     "brand": "LoolyTv",
     "tagline": "Something fun is almost ready…",
     "lead": "Carefully chosen kids videos for Android phone, tablet, and Android TV. Calm, curated, no wild scrolling. Launch? Still a little secret.",
-    "ctaWaitlist": "Join the pre-tester list",
+    "ctaWaitlist": "Get the Android app",
     "ctaFeatures": "See what’s inside",
     "ctaDemo": "Browse the catalog",
     "trust": "Made with care for the whole family",
@@ -28,7 +28,7 @@
     "videoLabel": "LoolyTv preview for parents",
     "playVideo": "Play preview video",
     "chipKids": "Made for Kids",
-    "chipAds": "No ads",
+    "chipAds": "LoolyTv adds no advertising",
     "chipDevices": "Phone · Tablet · Android TV"
   },
   "features": {
@@ -61,12 +61,12 @@
       },
       "devices": {
         "title": "Phone, tablet & Android TV",
-        "body": "Install from Google Play on Android TV or Google TV for a remote-friendly big-screen experience — then link every screen with a simple code.",
+        "body": "Install from LoolyTv on Android TV or Google TV for a remote-friendly big-screen experience — then link every screen with a simple code.",
         "imageAlt": "Parent and child using LoolyTv at home"
       },
       "ads": {
-        "title": "No ads in the app",
-        "body": "We don’t show advertising inside LoolyTv.",
+        "title": "LoolyTv adds no advertising",
+        "body": "LoolyTv adds no advertising. Videos play through YouTube, which may show its own.",
         "imageAlt": "Calm LoolyTv atmosphere without ads"
       }
     }
@@ -78,7 +78,7 @@
     "steps": {
       "install": {
         "title": "Install LoolyTv",
-        "body": "Get the app on your Android phone, tablet, or Android TV (Google Play on the TV), then sign in with a parent Google account."
+        "body": "Get the app on your Android phone, tablet, or Android TV (LoolyTv on the TV), then sign in with a parent Google account."
       },
       "pick": {
         "title": "Pick playlists together",
@@ -145,19 +145,19 @@
   },
   "waitlist": {
     "eyebrow": "Launch is close",
-    "title": "Be among the first 100 pre-testers",
-    "subtitle": "Google Play asks us to test with real families before launch. Join the list — and opt in to hear when LoolyTv goes live.",
+    "title": "The waitlist is closed",
+    "subtitle": "LoolyTv is available in the browser. The Android app is downloaded from this site.",
     "name": "Name (optional)",
     "email": "Email",
-    "pretest": "I want to join the closed pre-test on Google Play",
+    "pretest": "The closed test is finished",
     "notify": "Notify me when the app launches",
-    "consent": "I am a parent or guardian (13+) and agree to be contacted about LoolyTv pre-testing or launch news I opted into.",
+    "consent": "I am a parent or guardian (13+) and agree to be contacted about this site.",
     "submit": "Join the list",
     "submitting": "Sending…",
     "success": "You’re on the list! We’ll reach out when testing opens.",
     "error": "Something went wrong. Please try again or email us.",
     "captchaError": "Security check failed. Please try again.",
-    "privacyNote": "We only use your email for pre-testing and the launch notice you choose. See our Privacy Policy."
+    "privacyNote": "We do not collect waitlist emails. See our Privacy Policy."
   },
   "contactPage": {
     "title": "Contact us",
@@ -186,25 +186,25 @@
   "faqPage": {
     "eyebrow": "FAQ",
     "title": "Simple answers about LoolyTv",
-    "subtitle": "New here? These are the questions parents ask when they first hear about the app.",
+    "subtitle": "New here? These are the questions parents ask when they first open LoolyTv.",
     "contactPrompt": "Didn’t find your answer?",
     "contactLink": "Contact us",
     "items": {
       "what": {
         "q": "What is LoolyTv?",
-        "a": "LoolyTv is a kids video app for families. Parents pick playlists from a Made-for-Kids catalog our team reviews. Children then watch only those videos — not the open web."
+        "a": "LoolyTv is kids TV in the browser. Parents and children open a reviewed Made-for-Kids catalog. There is no open video feed."
       },
       "purpose": {
         "q": "What is it for?",
-        "a": "It gives children a calm place to watch, without endless scrolling or surprise videos. You build a small family library; they press play and stay inside it."
+        "a": "It gives children a calm place to watch, without endless scrolling or surprise videos. A playlist ends, and Stop here is always next to Play now."
       },
       "how": {
         "q": "How do I use it?",
-        "a": "Install LoolyTv on an Android phone, tablet, or Android TV and sign in with a parent Google account. Browse the catalog with your child and save playlists to your family library. Then tap Play all: the app shuffles what you chose, and kids stay on that list."
+        "a": "Open the catalog, choose a playlist and press play. No account is required."
       },
       "whoChooses": {
         "q": "Who chooses the videos — me or my child?",
-        "a": "You do. Kids play from the family library you saved. They cannot search the open web or wander onto videos you never picked."
+        "a": "Both. Children can browse the reviewed catalog. Grown-ups can switch on My shelf only, so the child sees just the playlists that were saved."
       },
       "vsYoutube": {
         "q": "How is this different from YouTube or YouTube Kids?",
@@ -212,15 +212,15 @@
       },
       "devices": {
         "q": "Which devices can we use?",
-        "a": "Android phone, tablet, and Android TV (including Google TV). Install from Google Play on each device. You can link extra screens with a short code so the same family library follows you around the house."
+        "a": "Any recent browser on a TV, computer, tablet or phone. The Android app is optional and is downloaded from this site."
       },
       "androidTv": {
         "q": "Can we install LoolyTv on the living-room TV?",
-        "a": "Yes. On Android TV and Google TV, open Google Play, search for LoolyTv, and install it like any other app. You get a TV-friendly interface with your remote — the same family library as on phone and tablet."
+        "a": "Open the TV browser and go to loolytv.com/watch. No store install is required."
       },
       "ads": {
         "q": "Are there ads in the app?",
-        "a": "No. LoolyTv does not show advertising inside the app."
+        "a": "LoolyTv adds no advertising. Videos play through YouTube, which may show its own."
       },
       "howWeChoose": {
         "q": "How do you choose channels and playlists?",
@@ -228,12 +228,12 @@
       },
       "reportContent": {
         "q": "What if something shouldn’t be in the catalog?",
-        "a": "We’re not perfect. If a playlist or channel doesn’t feel right, parents can report it from the app. Your feedback helps us keep the catalog healthy for everyone."
+        "a": "We're not perfect. Grown-ups can report a playlist from the Grown-ups page. Your feedback helps us keep the catalog healthy for everyone."
       }
     }
   },
   "footer": {
-    "tagline": "Curated kids TV for families — coming soon.",
+    "tagline": "Reviewed kids TV for families.",
     "producedBy": "A production by",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
@@ -246,7 +246,7 @@
     "eyebrow": "Web preview",
     "title": "Try the LoolyTv catalog",
     "subtitle": "Browse our curated Made-for-Kids playlists and preview a video — the same catalog parents use in the app.",
-    "metaDescription": "Browse the LoolyTv curated kids catalog on the web and preview a video before joining the pre-tester list.",
+    "metaDescription": "Browse reviewed kids playlists by age, topic and language. Watch in the browser with no account.",
     "parentNote": "This preview is for parents and guardians. The full calm, bounded viewing experience for children is in the Android app — on phone, tablet, and Android TV.",
     "curationNote": "We pick playlists for calm, educational watching — and we listen when parents report something that doesn’t fit.",
     "aboutCatalog": "About the catalog",
@@ -264,7 +264,7 @@
     "videoTagNotMfk": "Not Made for Kids",
     "playlistTopics": "Playlist topics",
     "browseTopic": "Browse {topic}",
-    "playlistPreviewLimit": "Showing {shown} of {total} videos — web preview only. Join the pre-tester list for the full playlist in the app.",
+    "playlistPreviewLimit": "Showing {shown} of {total} videos.",
     "filters": {
       "age": "Age band",
       "mainTopic": "Main topic",
@@ -315,12 +315,12 @@
     },
     "player": {
       "endMessage": "In the app, LoolyTv keeps playback inside your family library — no endless suggestions.",
-      "endCta": "Join the pre-tester list"
+      "endCta": "Start watching"
     },
     "cta": {
       "title": "Ready for the full experience?",
-      "body": "Join the pre-tester list to get LoolyTv on your Android phone, tablet, or Android TV.",
-      "button": "Join the pre-tester list"
+      "body": "Watch in the browser, or download the Android app from this site.",
+      "button": "Start watching"
     },
     "errors": {
       "loadHome": "Could not load the catalog. Please try again.",
@@ -373,6 +373,92 @@
     "stopHere": "Stop here",
     "gateTitle": "Grown-ups only",
     "gateQuestion": "What is {a} × {b}?",
-    "adsNote": "LoolyTv adds no advertising. Videos play through YouTube, which may show its own."
+    "adsNote": "LoolyTv adds no advertising. Videos play through YouTube, which may show its own.",
+    "parents": "For parents",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "deletion": "Data deletion",
+    "heroTitle": "Kids' TV that's ready when they are",
+    "heroLead": "Pick a playlist and press play. No account needed, nothing to install.",
+    "topicsTitle": "What are they into today?",
+    "tvTitle": "Put it on the big screen",
+    "tv1": "Open your TV's web browser",
+    "tv2": "Go to loolytv.com/watch",
+    "tv3": "Use the remote to move between playlists",
+    "tvNote": "Works with the remote. Signing in is optional.",
+    "parTitle": "You set the stage. They enjoy the show.",
+    "parLead": "Our team reviews every playlist before it joins the catalog.",
+    "parA": "The public catalog shows reviewed playlists for the chosen age.",
+    "parB": "An account will later keep one shelf on every screen. Watching works without it.",
+    "appTitle": "Prefer an app?",
+    "appLead": "The Android app keeps the same catalog on your phone, tablet and Android TV.",
+    "appBtn": "Get the Android app",
+    "catalogUnavailable": "The catalog could not be loaded. Try again in a moment.",
+    "catalogTitle": "Kids' playlist catalog by age and topic | LoolyTv",
+    "catalogHeading": "The LoolyTv catalog",
+    "catalogLead": "Playlists for children aged 2 to 12, reviewed by our team.",
+    "catalogCount": "{n} playlists",
+    "topic": "Topic",
+    "allTopics": "All topics",
+    "downloadTitle": "Download LoolyTv for Android (APK) | LoolyTv",
+    "downloadLead": "The Android app is downloaded from this page.",
+    "downloadPending": "The signed release APK is not published yet. You can already watch in the browser.",
+    "dlP1": "Open the downloaded file",
+    "dlP2": "Allow installs from your browser when Android asks",
+    "dlP3": "Tap Install",
+    "signInLater": "Watching does not need an account. Sign-in will keep a shelf on every screen.",
+    "pause": "Pause",
+    "next": "Next",
+    "rights": "© {year} LoolyTv. All rights reserved.",
+    "age": "Age",
+    "language": "Language",
+    "allLanguages": "All languages",
+    "langEn": "English",
+    "langFr": "French",
+    "langAr": "Arabic",
+    "langEs": "Spanish",
+    "applyFilters": "Show playlists",
+    "topicTitle": "{label} playlists for kids | LoolyTv",
+    "findOne": "Find a playlist",
+    "shelfPlay": "Play my shelf",
+    "shelfCount": "{n} of 20 places used",
+    "previous": "Previous",
+    "fullscreen": "Full screen",
+    "queue": "In this playlist",
+    "seek": "Position",
+    "theEnd": "That was the last one!",
+    "again": "Watch again",
+    "backHome": "Back to Home",
+    "space": "Space",
+    "erase": "Erase",
+    "gateWrong": "Not quite. Try this one.",
+    "guest": "Watching as a guest",
+    "guestHelp": "Your shelf and progress stay on this device. Sign in later to keep them on every screen.",
+    "shelfOnly": "My shelf only",
+    "shelfOnlyHelp": "Hide the catalog. Your child sees only the playlists you saved.",
+    "clearDevice": "Clear this device",
+    "clearDeviceHelp": "Removes the shelf, resume points and grown-up choices from this browser.",
+    "gateHelp": "This check keeps a child from changing grown-up settings. Clearing the browser also removes it.",
+    "resting": "This playlist is resting",
+    "restingText": "Several videos could not play. Try another playlist.",
+    "offline": "The catalog could not be loaded.",
+    "retry": "Try again",
+    "showControls": "Show controls",
+    "report": "Report a playlist",
+    "reportHelp": "Tell us if a saved playlist does not feel right.",
+    "reportSend": "Send the report",
+    "reportThanks": "Thank you. We will look at this playlist.",
+    "reasonInappropriate": "Not suitable",
+    "reasonNotKids": "Not for children",
+    "reasonBroken": "Does not play",
+    "reasonOther": "Something else",
+    "suggest": "Suggest a playlist",
+    "suggestHelp": "Paste a YouTube playlist or channel link. We review every suggestion.",
+    "suggestPlaceholder": "Playlist or channel link",
+    "suggestSend": "Send the suggestion",
+    "suggestThanks": "Thank you. We will look at this suggestion.",
+    "searching": "Searching…"
   }
 }

@@ -20,6 +20,7 @@ import {
   fetchDemoTopicEntries,
   fetchDemoTopics,
   fetchDemoUniverses,
+  fetchDemoCountry,
 } from "@/lib/demo-api";
 import {
   ALL_DEMO_CONTENT_LANG,
@@ -65,6 +66,7 @@ function buildBaseQuery(
   locale: string,
   ageBand: string,
   contentLang: string,
+  country: string,
   options?: { forSearch?: boolean },
 ) {
   const uiLang = demoLangForLocale(locale);
@@ -72,6 +74,8 @@ function buildBaseQuery(
     prefLang: uiLang,
     // Content eligibility follows the catalog language filter (site locale by default).
     favoriteLanguages: demoFavoriteLanguagesQuery(contentLang),
+    // Part of the URL so the CDN cannot reuse another country's catalog.
+    ...(country === "ZZ" ? {} : { country }),
   });
 
   if (!options?.forSearch) {
@@ -97,6 +101,7 @@ export function DemoApp() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const [country, setCountry] = useState("");
 
   const qParam = searchParams.get("q") ?? "";
   const topicParam = searchParams.get("topic") ?? "";
@@ -231,12 +236,26 @@ export function DemoApp() {
 
   useEffect(() => {
     const controller = new AbortController();
+    fetchDemoCountry({ signal: controller.signal })
+      .then((data) => {
+        if (!controller.signal.aborted) setCountry(data.country);
+      })
+      .catch(() => {
+        // Omit the country: the catalog route redirects to the visitor's country.
+        if (!controller.signal.aborted) setCountry("ZZ");
+      });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    if (!country) return;
+    const controller = new AbortController();
 
     async function loadBrowseData() {
       setLoadingHome(true);
       setError(null);
 
-      const base = buildBaseQuery(locale, ageParam, languageParam);
+      const base = buildBaseQuery(locale, ageParam, languageParam, country);
       // Shared Redis layout: ageBand × favorite languages × variant=0.
 
       try {
@@ -263,16 +282,17 @@ export function DemoApp() {
 
     loadBrowseData();
     return () => controller.abort();
-  }, [ageParam, languageParam, locale, t]);
+  }, [ageParam, country, languageParam, locale, t]);
 
   useEffect(() => {
     if (!topicParam.trim()) {
       setTopicEntries([]);
       return;
     }
+    if (!country) return;
     const controller = new AbortController();
     async function loadTopicEntries() {
-      const params = buildBaseQuery(locale, ageParam, languageParam);
+      const params = buildBaseQuery(locale, ageParam, languageParam, country);
       params.set("topic", topicParam);
       params.set("limit", "24");
       try {
@@ -286,7 +306,7 @@ export function DemoApp() {
     }
     loadTopicEntries();
     return () => controller.abort();
-  }, [ageParam, languageParam, locale, topicParam]);
+  }, [ageParam, country, languageParam, locale, topicParam]);
 
   useEffect(() => {
     loadMorePendingRef.current = false;
@@ -304,10 +324,11 @@ export function DemoApp() {
     searchAbortRef.current = controller;
 
     async function runSearch() {
+      if (!country) return;
       setLoadingSearch(true);
       setError(null);
 
-      const params = buildBaseQuery(locale, ageParam, languageParam, {
+      const params = buildBaseQuery(locale, ageParam, languageParam, country, {
         forSearch: true,
       });
       params.set("q", qParam.trim());
@@ -366,6 +387,7 @@ export function DemoApp() {
     return () => controller.abort();
   }, [
     ageParam,
+    country,
     isSearching,
     languageParam,
     locale,
@@ -776,7 +798,7 @@ export function DemoApp() {
       {openPlaylistId ? (
         <PlaylistDialog
           playlistId={openPlaylistId}
-          country=""
+          country={country}
           onClose={closePlaylist}
         />
       ) : null}

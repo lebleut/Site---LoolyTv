@@ -90,11 +90,12 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
     const controller = new AbortController();
 
     async function load() {
+      if (!country) return;
       setLoading(true);
       setError(null);
 
       try {
-        const query = new URLSearchParams({ country }).toString();
+        const query = new URLSearchParams(country === "ZZ" ? {} : { country }).toString();
         const [playlistData, videosData, topicsData] = await Promise.all([
           fetchDemoPlaylist(playlistId, query, { signal: controller.signal }),
           fetchDemoPlaylistVideos(playlistId, `${query}&maxResults=${WEB_PREVIEW_VIDEO_LIMIT}`, {

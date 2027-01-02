@@ -39,6 +39,10 @@ async function demoFetch<T>(path: string, options: DemoFetchOptions = {}): Promi
   return payload as T;
 }
 
+export function fetchDemoCountry(options?: DemoFetchOptions) {
+  return demoFetch<{ country: string }>("/api/demo/country", options);
+}
+
 export function fetchDemoHome(query: string, options?: DemoFetchOptions) {
   return demoFetch(`/api/demo/home?${query}`, options);
 }

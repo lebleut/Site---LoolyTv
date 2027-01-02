@@ -1,26 +1,23 @@
 # LoolyTv Terms of Use
 
-**Last updated:** September 6, 2026
+**Last updated:** January 2, 2027
 
-These Terms of Use (“Terms”) govern your use of the LoolyTv Android application, the LoolyTv.com website, and related services (“LoolyTv” or “the App”). By using the App or website, you agree to these Terms.
+These Terms of Use (“Terms”) govern your use of the LoolyTv website at [https://www.loolytv.com](https://www.loolytv.com) and related services. By using LoolyTv, you agree to these Terms.
 
 ## 1. About LoolyTv
 
-LoolyTv is a curated catalog of video playlists intended for children and families. Playback is provided through YouTube’s embedded player. We do not host video files ourselves.
+LoolyTv is a curated catalog of video playlists intended for children and families. Playback is provided through YouTube’s embedded player. We do not host video files ourselves. Watching does not require an account.
 
 ## 2. Age and parental responsibility
 
-The App is designed for children. A **parent or guardian** must create the account (Google Sign-In), complete setup, supervise use, and decide which curated playlists are added to the library. Additional devices may be linked with a pairing code. Devices linked as **child** cannot add or remove playlists and do not show the parental exit gate. Parents are responsible for suggestions and reports submitted from parent devices.
+LoolyTv is designed for children. A **parent or guardian** should supervise use, choose the age filter when needed, and decide which playlists are saved to the shelf. Grown-up settings, reports, and suggestions use a short math check. Parents are responsible for suggestions and reports submitted from a family device.
 
-## 3. Accounts and sync
+## 3. Guest watching
 
-- A parent **Google Sign-In** creates the account. After that, a parent may optionally set a password and sign in later with **email and password**.
-- Additional devices can be linked with a short-lived pairing code (no Google Sign-In required on the linked device).
-- Linked sessions may be **parent** or **child**. Child sessions are pull-only for the cloud library.
-- We sync across signed-in devices: the ordered list of library playlist IDs and app options (for example theme, language, captions, playback mix).
-- Playlist video lists, thumbnails, and watch progress remain on each device in this version.
-- You may sign out of one device or all devices from Multi-devices / Options. Deleting your account removes cloud profile and library membership data as described in the Privacy Policy and Data deletion page.
-- Authorized staff may access account identifiers (parent email and display name, child name or nickname, and whether a linked device is currently signed in) through internal admin tools to provide support, keep the service secure, and diagnose issues. This information is not shown to other families or to children in the App. See the Privacy Policy for details.
+- The shelf, resume points, age filter, and “My shelf only” choice stay on the device.
+- **My shelf only** hides the catalog so the child sees only saved playlists.
+- **Clear this device** removes those local choices from the browser.
+- The current website does not offer sign-in. If a LoolyTv account was created earlier, deletion is described in the Privacy Policy and on the Data deletion page.
 
 ## 4. Acceptable use
 
@@ -28,55 +25,54 @@ You agree not to:
 
 - Submit illegal, harmful, harassing, or sexually explicit content
 - Suggest or promote content that is not appropriate for children
-- Attempt to bypass parental controls, rate limits, or security measures
-- Use the App to scrape, reverse engineer, or overload our services
+- Attempt to bypass parental checks, rate limits, or security measures
+- Use LoolyTv to scrape, reverse engineer, or overload our services
 - Misrepresent content as Made for Kids when it is not
-- Share your parent account credentials in a way that undermines parental controls
 
-Catalog search may show autocomplete suggestions based on aggregated popular queries and public channel titles. Suggestions are not personalized to a child profile.
-
-## 5. User-generated content (suggestions and reports)
+## 5. Suggestions and reports
 
 ### Suggestions
 
-Parents may suggest YouTube channels, playlists, or videos for catalog review. Before submitting a suggestion you must accept these Terms. Suggestions are not published automatically; our team reviews them. We may reject or ignore suggestions without notice.
+Grown-ups may suggest a YouTube playlist or channel for catalog review. Suggestions are not published automatically. We may reject or ignore suggestions without notice.
 
 ### Reports
 
-Users may report playlists that appear unsafe, not suitable for kids, broken, or otherwise problematic. Reports may require a simple math check (parental gate) and are rate-limited.
+Grown-ups may report a saved playlist that appears unsafe, not suitable for children, broken, or otherwise problematic. Reports require the math check and are rate-limited.
 
-### Prohibited UGC
+### Prohibited submissions
 
 You may not submit suggestions or reports that contain:
 
 - Sexual or pornographic material
 - Extreme violence, hate, or harassment
-- Personal data of children beyond what the App asks for in onboarding (do not submit addresses, photos of the child’s face with identifying details, etc.)
+- Personal data of children
 - Spam, advertising, or phishing
 
-We may remove UGC, block repeat abusers, and cooperate with authorities when required.
+We may remove submissions, block repeat abuse, and cooperate with authorities when required.
 
 ## 6. Moderation
 
-We moderate catalog content, suggestions, and reports on an ongoing basis. Reporting tools are available in the App. Catalog entries may be blocked or removed if they no longer meet our kids-safety standards, including Made for Kids requirements.
+We moderate catalog content, suggestions, and reports on an ongoing basis. Catalog entries may be blocked or removed if they no longer meet our kids-safety standards, including Made for Kids requirements. Some videos may be hidden when they cannot play in the visitor’s country.
 
 ## 7. YouTube content
 
 Videos remain subject to YouTube’s terms and the rights of their uploaders. Availability can change without notice. LoolyTv is not affiliated with YouTube except as a client of YouTube’s publicly available APIs and embedded player.
 
-The App and website may use **Google Analytics** to measure aggregate usage, as described in the Privacy Policy. Google’s terms and privacy policy apply to that service.
+LoolyTv adds no advertising. Videos play through YouTube, which may show its own.
+
+Public pages may use Google Analytics and Vercel Analytics, as described in the Privacy Policy. The kids watching area does not load those analytics scripts.
 
 ## 8. Payments
 
-The App does not sell subscriptions or in-app purchases at this time. A free parent Google account is required to **create** an account. After that, a parent may also sign in with email and password if they set one.
+LoolyTv is free to use. It does not sell subscriptions or in-site purchases at this time.
 
 ## 9. Disclaimer
 
-The App is provided “as is” without warranties of any kind. We do not guarantee uninterrupted service or that every video will always remain appropriate. Parents remain responsible for supervising viewing.
+LoolyTv is provided “as is” without warranties of any kind. We do not guarantee uninterrupted service or that every video will always remain appropriate. Parents remain responsible for supervising viewing.
 
 ## 10. Limitation of liability
 
-To the maximum extent permitted by law, LoolyTv and its operators are not liable for indirect, incidental, or consequential damages arising from use of the App or third-party video content.
+To the maximum extent permitted by law, LoolyTv and its operators are not liable for indirect, incidental, or consequential damages arising from use of the website or third-party video content.
 
 ## 11. Changes
 

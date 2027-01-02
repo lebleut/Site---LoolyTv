@@ -110,6 +110,14 @@ export function rememberResume(state: GuestState, item: ResumeItem): GuestState 
 }
 
 export function clearGuest(): GuestState {
+  const local = typeof window === "undefined" ? null : storage();
+  if (local) {
+    try {
+      local.removeItem("looly.device");
+    } catch {
+      // The shelf clear still proceeds when storage is unavailable.
+    }
+  }
   return writeGuest({ ...EMPTY_GUEST, shelf: [], resume: [] });
 }
 

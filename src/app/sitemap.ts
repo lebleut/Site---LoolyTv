@@ -14,7 +14,7 @@ const PAGE_UPDATED = {
   faq: new Date("2027-01-02T00:00:00.000Z"),
   contact: new Date("2026-12-28T00:00:00.000Z"),
   demo: new Date("2027-01-02T00:00:00.000Z"),
-  legal: new Date("2026-09-09T00:00:00.000Z"),
+  legal: new Date("2027-01-02T00:00:00.000Z"),
 } as const;
 
 export const dynamic = "force-dynamic";

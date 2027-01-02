@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { AgeFilter } from "./AgeFilter";
@@ -27,6 +27,11 @@ export function ParentsPanel({ country }: { country: string }) {
   const [thanks, setThanks] = useState(false);
   const [suggest, setSuggest] = useState("");
   const [suggested, setSuggested] = useState(false);
+  const [id, setId] = useState("");
+
+  useEffect(() => {
+    setId(deviceKey());
+  }, []);
 
   const shelf = guest.state.shelf;
   const selected = useMemo(() => shelf.find((item) => item.id === playlistId) ?? shelf[0], [playlistId, shelf]);
@@ -72,6 +77,12 @@ export function ParentsPanel({ country }: { country: string }) {
         <section>
           <h2>{t("guest")}</h2>
           <p>{t("guestHelp")}</p>
+          {id ? (
+            <p>
+              {t("deviceId")}: <code>{id}</code>
+            </p>
+          ) : null}
+          <p>{t("deviceIdHelp")}</p>
         </section>
         <section>
           <h2>{t("age")}</h2>
@@ -98,7 +109,15 @@ export function ParentsPanel({ country }: { country: string }) {
           <h2>{t("clearDevice")}</h2>
           <p>{t("clearDeviceHelp")}</p>
           <p>{t("gateHelp")}</p>
-          <button className="paper-btn small ink" type="button" data-f="" onClick={() => guest.clear()}>
+          <button
+            className="paper-btn small ink"
+            type="button"
+            data-f=""
+            onClick={() => {
+              guest.clear();
+              setId("");
+            }}
+          >
             {t("clearDevice")}
           </button>
         </section>

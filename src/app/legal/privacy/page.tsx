@@ -6,7 +6,7 @@ import styles from "../legal.module.css";
 
 export const metadata = {
   title: "Privacy Policy · LoolyTv",
-  description: "LoolyTv Privacy Policy for the Android app and website.",
+  description: "LoolyTv Privacy Policy for the website.",
   alternates: { canonical: `${SITE_URL}/legal/privacy` },
 };
 

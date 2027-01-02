@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { PublicPlaylistCard } from "./PublicPlaylistCard";
 import type { AppPlaylist } from "@/lib/catalog-types";
 import { playlistHasKidVideo } from "@/lib/kid-filter";
+import { rankPlaylistsByLocale, searchFavoriteLanguages } from "@/lib/search-language";
 import {
   defaultSearchKeyboard,
   nextSearchKeyboard,
@@ -46,9 +47,8 @@ export function KidsSearch({
     const params = new URLSearchParams({
       q: next.trim(),
       country,
-      lang: locale,
       prefLang: locale,
-      favoriteLanguages: locale,
+      favoriteLanguages: searchFavoriteLanguages(locale),
       pageSize: "24",
     });
     if (age) params.set("ageBands", age);
@@ -57,7 +57,12 @@ export function KidsSearch({
       if (!response.ok) throw new Error("search");
       const body = (await response.json()) as { items?: AppPlaylist[] };
       if (id !== requestId.current) return;
-      setHits((body.items ?? []).filter((playlist) => playlistHasKidVideo(playlist, [])));
+      setHits(
+        rankPlaylistsByLocale(
+          (body.items ?? []).filter((playlist) => playlistHasKidVideo(playlist, [])),
+          locale,
+        ),
+      );
     } catch {
       if (id !== requestId.current) return;
       setError(true);

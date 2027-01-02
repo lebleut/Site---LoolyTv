@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/display-title.test.ts src/lib/page-copy.test.ts src/lib/search-keyboard.test.ts src/platform/guest/store.test.ts src/platform/player/rules.test.ts && node scripts/check-messages.mjs"
+    "test": "node --experimental-strip-types --test src/lib/display-title.test.ts src/lib/page-copy.test.ts src/lib/search-keyboard.test.ts src/lib/search-language.test.ts src/platform/guest/store.test.ts src/platform/player/rules.test.ts && node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@swc/helpers": "^0.5.23",

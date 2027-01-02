@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AgeFilter } from "@/components/paper/AgeFilter";
-import { PublicPlaylistCard } from "@/components/paper/PublicPlaylistCard";
+import { TopicCatalog } from "@/components/paper/TopicCatalog";
 import { TopicFilterRow } from "@/components/paper/TopicFilterRow";
 import { TopicScene } from "@/components/paper/TopicScene";
 import { guestAge } from "@/lib/guest-cookie";
@@ -54,16 +54,14 @@ export default async function WatchTopicPage({ params }: Props) {
             </a>
           </p>
         ) : (
-          <div className="paper-grid" data-row="">
-            {catalog.items.map((playlist, index) => (
-              <PublicPlaylistCard
-                key={playlist.id}
-                playlist={playlist}
-                videosLabel={t("videos", { n: playlist.videoCount })}
-                first={index === 0}
-              />
-            ))}
-          </div>
+          <TopicCatalog
+            key={`${slug}-${age}`}
+            initial={catalog.items}
+            total={catalog.total}
+            topic={slug}
+            country={country}
+            age={age}
+          />
         )}
       </div>
     </div>

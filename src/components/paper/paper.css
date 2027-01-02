@@ -226,6 +226,20 @@ html[data-input="remote"] .paper-root :focus {
   font-size: 0.82rem;
   opacity: 0.88;
 }
+.paper-explore-more-art {
+  display: grid;
+  place-items: center;
+  background: var(--sun);
+  color: var(--ink);
+}
+.paper-explore-more-art .paper-ico {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.paper-explore-more .paper-card-meta {
+  font-weight: 700;
+  opacity: 1;
+}
 .paper-card-show:hover .paper-thumb-show {
   transform: translateY(-0.22rem);
 }

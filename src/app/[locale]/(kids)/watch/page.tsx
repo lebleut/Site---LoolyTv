@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CoverImage } from "@/components/paper/CoverImage";
 import { ContinueRail } from "@/components/paper/ContinueRail";
+import { ExploreMoreCard } from "@/components/paper/ExploreMoreCard";
 import { PlayerIcon } from "@/components/paper/PlayerIcon";
 import { PublicPlaylistCard } from "@/components/paper/PublicPlaylistCard";
 import { SaveButton } from "@/components/paper/SaveButton";
@@ -92,6 +93,7 @@ export default async function WatchHomePage({ params }: Props) {
                 videosLabel={t("videos", { n: playlist.videoCount })}
               />
             ))}
+            <ExploreMoreCard label={t("exploreMore")} />
           </div>
         </section>
         {universes.length > 0 ? (

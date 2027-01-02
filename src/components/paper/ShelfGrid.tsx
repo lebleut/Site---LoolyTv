@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { displayTitle } from "@/lib/display-title";
 import { CoverImage } from "./CoverImage";
+import { ExploreMoreCard } from "./ExploreMoreCard";
 import { PlayerIcon } from "./PlayerIcon";
 import { PlaylistThumb } from "./PlaylistThumb";
 import { useGuest } from "./GuestProvider";
@@ -51,6 +52,7 @@ export function ShelfGrid({ showTitle = false }: { showTitle?: boolean }) {
             <span className="paper-card-meta">{t("videos", { n: playlist.videoCount })}</span>
           </Link>
         ))}
+        {state.shelfOnly ? null : <ExploreMoreCard label={t("exploreMore")} />}
       </div>
     </>
   );

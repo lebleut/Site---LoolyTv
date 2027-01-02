@@ -1,74 +1,71 @@
 # LoolyTv Data Deletion
 
-**Last updated:** September 6, 2026
+**Last updated:** January 2, 2027
 
-LoolyTv uses a **parent Google account** to create the family profile. Parents may also set an optional password for email sign-in. Additional devices may be linked with a pairing code. You can delete your account and request deletion of other server-side data as described below.
+Watching LoolyTv does not require an account. Most viewing data stays in the browser on that device. This page explains how to clear that local data and how to ask us to delete data stored on our servers.
 
-## Delete your account (cloud profile and library)
+## Clear this device
 
-Deleting your LoolyTv account removes from our servers:
+On the Grown-ups page, **Clear this device** removes from that browser:
 
-- Your parent profile (email / Google subject link, optional password hash, parent display name, child nickname, birth year, language, country)
-- Synced library playlist IDs and app options
-- Active and revoked sessions for that account (including paired devices and short-lived online-presence records)
-- Pending pairing challenges, parent-upgrade requests, and password-reset tokens for that account
+- The saved shelf
+- Resume points
+- The age filter and “My shelf only” choice
+- The random device ID used for reports and playback signals
 
-These are the same account records used in our internal admin tools, so deleting the account also removes those identifiers from staff views.
+Clearing the browser’s site data for LoolyTv does the same. This does **not** delete reports already stored on our servers. Copy the device ID first if you want those reports deleted.
 
-Account deletion does **not** remove **aggregated popular search queries** used for autocomplete. Those records are not tied to your account (they store only a normalized query string, country code, and counts).
+## Device ID and content reports
 
-Account deletion also does **not** automatically delete **Google Analytics** events. Those events do not include your email or child name. See “Google Analytics” below.
+The Grown-ups page shows the device ID for that browser. You can ask us to delete **content reports** tied to that ID.
 
-### How
-
-1. In the App: **Options → Account → Delete account**, or
-2. Email **loolytv@salinnovation.com** with subject “Delete LoolyTv account” and the Google email used to sign in.
-
-After account deletion, sign-in will create a new empty account if you register again with the same Google user.
-
-## Installation ID / content reports
-
-Separately, you can request deletion of **content reports** tied to your device’s **installation ID** (used for rate limiting reports).
-
-### What we delete for an installation ID
+### What we delete
 
 Associated **content reports** stored on our servers for that ID.
 
 We may retain limited records when required for security, fraud prevention, or legal compliance, as described in the Privacy Policy.
 
-### How to request installation-ID deletion
+### How to request deletion
 
-#### Option A — In the App
-
-Open **Options → About → Request data deletion**. The App opens this page with your installation ID already filled in.
-
-If you never submitted a content report from that device, the result will say there was nothing to delete — that means the request succeeded and no report records exist for that ID.
-
-#### Option B — Public form
-
-Use the form on this page (when opened from [https://loolytv.com/legal/data-deletion](https://loolytv.com/legal/data-deletion)) and paste your installation ID.
-
-#### Option C — Email
-
-Email **loolytv@salinnovation.com** with:
+Use the form on this page and paste the device ID, or email **loolytv@salinnovation.com** with:
 
 - Subject: Data deletion request
-- Your installation ID (from Options → About)
-- Approximate dates you used the App
+- The device ID shown on the Grown-ups page
+- Approximate dates of use
 
-## Google Analytics
+If no report was stored for that ID, the result will say there was nothing to delete. That means the request succeeded.
 
-The App may send aggregate usage events to Google Analytics (generic screen names and coarse technical data). We do not send your email or child name with those events.
+Catalog suggestions are not tied to a device ID. Email us if you need help with a suggestion.
 
-To request deletion of Analytics data, email **loolytv@salinnovation.com** with subject “Delete LoolyTv analytics data” and the approximate dates you used the App. We will delete or ask Google to delete associated measurement data where we can identify it.
+## Contact messages and earlier waitlist records
+
+Email **loolytv@salinnovation.com** with the email address used on the contact form, or on an earlier waitlist request, if you want those records deleted.
+
+## Earlier accounts
+
+The current website does not offer sign-in. If a LoolyTv account was created earlier, email **loolytv@salinnovation.com** with subject “Delete LoolyTv account” and the email used for that account.
+
+Account deletion removes from our servers, where we can locate them:
+
+- Parent profile and account identifiers
+- Optional password hash
+- Family profile fields provided by the parent
+- Synced playlist IDs and account options
+- Sessions linked to that account
+
+Account deletion does **not** remove aggregated popular search queries. Those records are not tied to an account.
+
+Account deletion also does **not** automatically delete analytics events. Those events do not include a child’s name.
+
+## Analytics
+
+Public pages may send aggregate usage events to Google Analytics and Vercel Analytics. The kids watching area does not load those scripts.
+
+To request deletion of analytics data, email **loolytv@salinnovation.com** with subject “Delete LoolyTv analytics data” and the approximate dates of use. We will delete or ask the provider to delete associated measurement data where we can identify it.
 
 ## What stays on the device
 
-Cached playlist metadata, videos, thumbnails, and local watch progress are stored on the device. Uninstall the App and clear app data if you want them removed locally. Signing out also clears the local library cache on that device.
-
-## Finding your installation ID
-
-In the App: **Options → About → Installation ID**.
+The shelf, resume points, preferences, and device ID stay in the browser until you clear them. We cannot clear another person’s browser from our servers.
 
 ## Contact
 

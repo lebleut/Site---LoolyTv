@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { AppPlaylist, CatalogTopicsResponse } from "@/lib/catalog-types";
+import { isMissingCover } from "@/lib/cover-fallback";
+import { displayTitle } from "@/lib/display-title";
 import { resolvePlaylistTopics } from "@/lib/demo-topic-style";
 import { upgradeThumbnail } from "@/lib/demo-thumbnail";
 import styles from "./demo.module.css";
@@ -36,7 +39,8 @@ function PlaylistGlyph() {
 
 export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Props) {
   const t = useTranslations("demo");
-  const thumb = playlist.thumbnail?.trim() || "/brand/logo.png";
+  const fallback = upgradeThumbnail(playlist.channelThumbnail, "hq") || "/brand/logo.png";
+  const [thumb, setThumb] = useState(playlist.thumbnail?.trim() || fallback);
   const videoLabel = t("meta.videos", { count: playlist.videoCount });
   const channelName = (meta ?? playlist.channelTitle)?.trim() || null;
   const channelAvatar = upgradeThumbnail(playlist.channelThumbnail, "hq");
@@ -44,7 +48,8 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
   const visibleTopics = ownTopics.slice(0, CARD_TOPIC_LIMIT);
   const extraTopics = ownTopics.length - visibleTopics.length;
   const topicLabel = ownTopics.map((topic) => topic.label).join(", ");
-  const ariaLabel = [playlist.title, channelName, videoLabel, topicLabel]
+  const title = displayTitle(playlist.title);
+  const ariaLabel = [title, channelName, videoLabel, topicLabel]
     .filter(Boolean)
     .join(", ");
 
@@ -65,6 +70,9 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
           className={styles.cardMediaImg}
           unoptimized
           draggable={false}
+          onLoad={(event) => {
+            if (isMissingCover(event.currentTarget, 640) && thumb !== fallback) setThumb(fallback);
+          }}
         />
         <div className={styles.cardCoverScrim} aria-hidden="true" />
         <span className={styles.cardCoverCount} aria-hidden="true">
@@ -91,7 +99,7 @@ export function PlaylistCard({ playlist, meta, topicCatalog = null, onOpen }: Pr
           </span>
         ) : null}
         <p className={styles.cardCoverTitle} dir="auto" aria-hidden="true">
-          {playlist.title}
+          {title}
         </p>
       </div>
       {channelName ? (

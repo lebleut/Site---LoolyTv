@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { AppVideo } from "@/lib/catalog-types";
 import { trackEvent } from "@/lib/analytics";
+import { displayTitle } from "@/lib/display-title";
 import styles from "./demo.module.css";
 
 type Props = {
@@ -166,7 +167,7 @@ export function PreviewPlayer({ video, playlistId }: Props) {
           <button type="button" className={styles.playerPoster} onClick={startPlayback}>
             <Image src={thumb} alt="" fill sizes="(max-width: 720px) 92vw, 40rem" unoptimized />
             <span aria-hidden="true">▶</span>
-            <strong>{video.title}</strong>
+            <strong>{displayTitle(video.title)}</strong>
           </button>
         ) : (
           <div ref={hostRef} className={styles.playerFrameHost} />

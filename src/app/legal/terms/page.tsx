@@ -6,7 +6,7 @@ import styles from "../legal.module.css";
 
 export const metadata = {
   title: "Terms of Use · LoolyTv",
-  description: "LoolyTv Terms of Use for the Android app and website.",
+  description: "LoolyTv Terms of Use for the website.",
   alternates: { canonical: `${SITE_URL}/legal/terms` },
 };
 

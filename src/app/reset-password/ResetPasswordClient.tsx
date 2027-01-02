@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState, type CSSProperties } from "react";
+import { FormEvent, useState, type CSSProperties } from "react";
 import { API_URL } from "@/lib/site";
 
 type Props = {
@@ -8,11 +8,6 @@ type Props = {
 };
 
 export function ResetPasswordClient({ token }: Props) {
-  const appLink = useMemo(() => {
-    if (!token) return "loolytv://reset-password";
-    return `loolytv://reset-password?token=${encodeURIComponent(token)}`;
-  }, [token]);
-
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
@@ -73,22 +68,8 @@ export function ResetPasswordClient({ token }: Props) {
         ) : done ? (
           <div style={{ textAlign: "center" }}>
             <p style={{ opacity: 0.9, marginBottom: 20 }}>
-              Your password was updated. You can sign in with email in the LoolyTv app.
+              Your password was updated.
             </p>
-            <a
-              href={appLink}
-              style={{
-                display: "inline-block",
-                padding: "12px 20px",
-                borderRadius: 10,
-                background: "#3d8bfd",
-                color: "#fff",
-                textDecoration: "none",
-                fontWeight: 600,
-              }}
-            >
-              Open in LoolyTv
-            </a>
           </div>
         ) : (
           <>
@@ -147,12 +128,6 @@ export function ResetPasswordClient({ token }: Props) {
                 {busy ? "Saving…" : "Save new password"}
               </button>
             </form>
-            <p style={{ opacity: 0.65, marginTop: 20, fontSize: 14, textAlign: "center" }}>
-              Prefer the app?{" "}
-              <a href={appLink} style={{ color: "#8ec2ff" }}>
-                Open in LoolyTv
-              </a>
-            </p>
           </>
         )}
       </div>

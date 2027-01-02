@@ -1,6 +1,7 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { catalogFetch } from "./api-server";
+import { visitorCountry } from "./demo-country";
 
 type ProxyOptions = {
   allowedParams: readonly string[];
@@ -29,28 +30,11 @@ function readInstallId(request: NextRequest): string | undefined {
   return value || undefined;
 }
 
-const LANGUAGE_COUNTRY: Record<string, string> = {
-  en: "US",
-  fr: "FR",
-  ar: "SA",
-  es: "ES",
-};
-
-/** Browser/OS locale region. A client country query is never trusted. */
-export function countryFromAcceptLanguage(header: string | null): string {
-  const tags = (header ?? "")
-    .split(",")
-    .map((part) => part.split(";")[0]?.trim())
-    .filter((tag): tag is string => !!tag);
-  for (const tag of tags) {
-    const region = tag.split("-")[1];
-    if (region && /^[A-Za-z]{2}$/.test(region)) return region.toUpperCase();
-  }
-  for (const tag of tags) {
-    const language = tag.split("-")[0]?.toLowerCase() ?? "";
-    if (LANGUAGE_COUNTRY[language]) return LANGUAGE_COUNTRY[language];
-  }
-  return "US";
+function sortedQuery(params: URLSearchParams): string {
+  return [...params.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+    .join("&");
 }
 
 export async function proxyCatalogGet(
@@ -58,11 +42,28 @@ export async function proxyCatalogGet(
   apiPath: string,
   options: ProxyOptions,
 ): Promise<NextResponse> {
+  const usesCountry = options.allowedParams.includes("country");
+  const country = visitorCountry(request.headers);
   const params = pickQueryParams(request, options.allowedParams);
-  if (options.allowedParams.includes("country")) {
-    params.set("country", countryFromAcceptLanguage(request.headers.get("accept-language")));
+  if (usesCountry) params.set("country", country);
+
+  // The CDN caches by URL. Country must be in that URL, and a request for another
+  // country must not be stored, or one family's blocked videos are served to another.
+  if (usesCountry) {
+    const requested = request.nextUrl.searchParams.get("country")?.trim().toUpperCase() ?? "";
+    if (requested !== country) {
+      const next = new URL(request.url);
+      for (const [key, value] of params.entries()) next.searchParams.set(key, value);
+      next.searchParams.set("country", country);
+      // Keep only the normalized query so equivalent requests share one cache entry.
+      next.search = sortedQuery(next.searchParams);
+      const redirect = NextResponse.redirect(next, 307);
+      redirect.headers.set("Cache-Control", "private, no-store");
+      return redirect;
+    }
   }
-  const query = params.toString();
+
+  const query = sortedQuery(params);
   const path = query ? `${apiPath}?${query}` : apiPath;
 
   try {

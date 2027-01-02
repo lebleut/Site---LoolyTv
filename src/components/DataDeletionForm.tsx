@@ -55,7 +55,7 @@ export function DataDeletionForm() {
   return (
     <form onSubmit={onSubmit}>
       <div className="field">
-        <label htmlFor="installId">Installation ID</label>
+        <label htmlFor="installId">Device ID</label>
         <input
           id="installId"
           name="installId"

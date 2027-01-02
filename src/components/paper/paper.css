@@ -249,23 +249,23 @@ html[data-input="remote"] .paper-card-show:focus .paper-thumb-play {
   opacity: 1;
   transform: none;
 }
-.paper-card:focus-visible,
-.paper-card:focus {
+.paper-root .paper-card:focus-visible,
+.paper-root .paper-card:focus,
+html[data-input="remote"] .paper-root .paper-card:focus {
   outline: none;
   box-shadow: none;
 }
-.paper-card:focus-visible .paper-thumb {
-  outline: 0.32rem solid var(--focus);
-  box-shadow: 0 0 0 0.55rem var(--ink);
+.paper-card:focus-visible .paper-thumb,
+html[data-input="remote"] .paper-card:focus .paper-thumb {
+  outline: 0.18rem solid var(--focus);
+  outline-offset: 0.12rem;
+  box-shadow: 0 0.45rem 1.1rem rgba(6, 10, 32, 0.38);
 }
 .paper-card-show:focus-visible .paper-thumb-show,
 html[data-input="remote"] .paper-card-show:focus .paper-thumb-show {
-  outline: 0.28rem solid var(--focus);
-  box-shadow: 0 0 0 0.42rem var(--ink), 0 0.55rem 1.1rem rgba(6, 10, 32, 0.4);
-}
-html[data-input="remote"] .paper-card:focus .paper-thumb {
-  outline: 0.32rem solid var(--focus);
-  box-shadow: 0 0 0 0.55rem var(--ink);
+  outline: 0.16rem solid var(--focus);
+  outline-offset: 0.14rem;
+  box-shadow: 0 0.55rem 1.1rem rgba(6, 10, 32, 0.4);
 }
 
 .paper-rail {
@@ -415,6 +415,18 @@ html[data-time="night"] .paper-scene .stars,
 .paper-topic-filter[aria-current="page"] {
   background: var(--sun);
   color: var(--ink);
+}
+.paper-root .paper-topic-filter:focus-visible,
+.paper-root .paper-topic-filter:focus,
+html[data-input="remote"] .paper-root .paper-topic-filter:focus {
+  outline: 0.16rem solid var(--focus);
+  outline-offset: 0;
+  box-shadow: none;
+}
+.paper-root .paper-topic-filter[aria-current="page"]:focus-visible,
+.paper-root .paper-topic-filter[aria-current="page"]:focus,
+html[data-input="remote"] .paper-root .paper-topic-filter[aria-current="page"]:focus {
+  outline-color: #fff;
 }
 .paper-edge {
   position: absolute;
@@ -972,15 +984,17 @@ html[data-kind="app"] body {
   text-decoration: none;
   border-radius: var(--r);
 }
-.paper-eps a:focus-visible,
-html[data-input="remote"] .paper-eps a:focus {
+.paper-root .paper-eps a:focus-visible,
+.paper-root .paper-eps a:focus,
+html[data-input="remote"] .paper-root .paper-eps a:focus {
   outline: none;
   box-shadow: none;
 }
 .paper-eps a:focus-visible .paper-thumb,
 html[data-input="remote"] .paper-eps a:focus .paper-thumb {
-  outline: 0.32rem solid var(--focus);
-  box-shadow: 0 0 0 0.55rem var(--ink), 0 1rem 0 0.1rem rgba(10, 16, 50, 0.35);
+  outline: 0.18rem solid var(--focus);
+  outline-offset: 0.12rem;
+  box-shadow: 0 0.45rem 1.1rem rgba(6, 10, 32, 0.38);
 }
 .paper-player-open {
   position: fixed;

@@ -4,15 +4,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { LastRowLoader } from "./LastRowLoader";
 import { PublicPlaylistCard } from "./PublicPlaylistCard";
+import { SearchKeyboard } from "./SearchKeyboard";
 import type { AppPlaylist } from "@/lib/catalog-types";
 import { playlistHasKidVideo } from "@/lib/kid-filter";
 import { rankPlaylistsByLocale, searchFavoriteLanguages } from "@/lib/search-language";
 import {
   defaultSearchKeyboard,
   nextSearchKeyboard,
-  SEARCH_KEYBOARD_MARK,
-  searchKeyboardLetters,
-  type SearchKeyboard,
+  searchKeyboardMark,
+  type SearchKeyboard as SearchKeyboardLayout,
 } from "@/lib/search-keyboard";
 
 const PAGE_SIZE = 24;
@@ -39,9 +39,7 @@ export function KidsSearch({
   const [busy, setBusy] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(false);
-  const [keyboard, setKeyboard] = useState<SearchKeyboard>(() => defaultSearchKeyboard(locale));
-  const letters = searchKeyboardLetters(keyboard);
-  const nextKeyboard = nextSearchKeyboard(keyboard);
+  const [keyboard, setKeyboard] = useState<SearchKeyboardLayout>(() => defaultSearchKeyboard(locale));
   const timer = useRef<number | null>(null);
   const requestId = useRef(0);
   const phase = useRef<"pref" | "all">("pref");
@@ -199,34 +197,18 @@ export function KidsSearch({
           autoComplete="off"
           onChange={(event) => search(event.target.value)}
         />
-        <div className="paper-kb" data-row="" dir={keyboard === "arabic" ? "rtl" : "ltr"}>
-          {letters.map((letter, index) => (
-            <button
-              key={`${keyboard}-${letter}`}
-              type="button"
-              data-f=""
-              data-first={index === 0 ? "" : undefined}
-              onClick={() => search(query + letter)}
-            >
-              {letter}
-            </button>
-          ))}
-          <button className="w" type="button" data-f="" onClick={() => search(`${query} `)}>
-            {t("space")}
-          </button>
-          <button className="w" type="button" data-f="" onClick={() => search(query.slice(0, -1))}>
-            {t("erase")}
-          </button>
-          <button
-            className="w paper-kb-switch"
-            type="button"
-            data-f=""
-            aria-label={t("keyboardSwitch")}
-            onClick={() => setKeyboard(nextKeyboard)}
-          >
-            {SEARCH_KEYBOARD_MARK[nextKeyboard]}
-          </button>
-        </div>
+        <SearchKeyboard
+          layout={keyboard}
+          mark={searchKeyboardMark(keyboard, locale)}
+          spaceLabel={t("space")}
+          eraseLabel={t("erase")}
+          switchLabel={t("keyboardSwitch")}
+          moreLabel={t("keyboardMore")}
+          onInsert={(letter) => search(query + letter)}
+          onSpace={() => search(`${query} `)}
+          onErase={() => search(query.slice(0, -1))}
+          onSwitch={() => setKeyboard(nextSearchKeyboard(keyboard))}
+        />
       </div>
       <div className="paper-grid" data-row="" aria-live="polite">
         {busy ? <p className="paper-none">{t("searching")}</p> : null}

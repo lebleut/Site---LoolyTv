@@ -4,6 +4,8 @@ import {
   defaultSearchKeyboard,
   nextSearchKeyboard,
   searchKeyboardLetters,
+  searchKeyboardMark,
+  searchKeyboardVariants,
 } from "./search-keyboard.ts";
 
 test("search keyboard follows the interface language by default", () => {
@@ -23,4 +25,18 @@ test("spanish keyboard includes enye and arabic stays in arabic letters", () => 
   assert.equal(searchKeyboardLetters("spanish").includes("ñ"), true);
   assert.equal(searchKeyboardLetters("arabic").includes("ب"), true);
   assert.equal(searchKeyboardLetters("latin").includes("a"), true);
+});
+
+test("keyboard mark uses one or two characters of the selected language", () => {
+  assert.equal(searchKeyboardMark("latin", "fr"), "FR");
+  assert.equal(searchKeyboardMark("latin", "en"), "EN");
+  assert.equal(searchKeyboardMark("arabic", "fr"), "ع");
+  assert.equal(searchKeyboardMark("spanish", "fr"), "ES");
+});
+
+test("long press offers accented and language-specific letters", () => {
+  assert.deepEqual(searchKeyboardVariants("latin", "e"), ["é", "è", "ê", "ë"]);
+  assert.deepEqual(searchKeyboardVariants("spanish", "n"), ["ñ"]);
+  assert.deepEqual(searchKeyboardVariants("arabic", "ا"), ["أ", "إ", "آ"]);
+  assert.deepEqual(searchKeyboardVariants("latin", "b"), []);
 });

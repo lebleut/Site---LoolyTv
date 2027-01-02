@@ -841,7 +841,9 @@ html[data-kind="app"] body {
   color: var(--ink);
   font-size: 1.2rem;
 }
-.paper-kb { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; margin-top: 0.9rem; }
+.paper-kb { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; margin-top: 0.9rem; user-select: none; }
+.paper-kb-slot { position: relative; min-width: 0; }
+.paper-kb-slot > button { width: 100%; }
 .paper-kb button {
   height: 2.7rem;
   border: 0;
@@ -851,10 +853,52 @@ html[data-kind="app"] body {
   font-weight: 700;
   font-size: 1.15rem;
 }
+.paper-kb-slot > button[data-more] { position: relative; }
+.paper-kb-slot > button[data-more]::after {
+  content: attr(data-more);
+  position: absolute;
+  top: 0.12rem;
+  inset-inline-end: 0.18rem;
+  font-size: 0.58rem;
+  font-weight: 800;
+  opacity: 0.72;
+  line-height: 1;
+}
 .paper-kb .w { grid-column: span 2; font-size: 0.95rem; }
 .paper-kb .paper-kb-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
   background: var(--sun);
   color: var(--ink);
+}
+.paper-kb-switch .paper-ico { width: 1.2rem; height: 1.2rem; }
+.paper-kb-switch .paper-kb-globe { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.paper-kb-switch span { font-size: 0.92rem; letter-spacing: 0.02em; }
+.paper-kb-alts {
+  position: absolute;
+  bottom: calc(100% + 0.28rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border-radius: 0.65rem;
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: var(--drop);
+}
+.paper-kb-alts button {
+  width: 2.35rem;
+  height: 2.35rem;
+  background: #fff;
+  color: var(--ink);
+}
+.paper-kb-slot.drop .paper-kb-alts {
+  bottom: auto;
+  top: calc(100% + 0.28rem);
 }
 .paper-none { grid-column: 1 / -1; }
 .paper-more-row {
@@ -1338,6 +1382,7 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
   }
   .paper-kb { gap: 0.3rem; margin-top: 0.5rem; }
   .paper-kb button { height: 2.2rem; }
+  .paper-kb-alts button { width: 2rem; height: 2rem; }
   .paper-keys input { height: 2.8rem; }
   .paper-sheets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
   .paper-sheets section { padding: 0.9rem 1rem; }

@@ -12,11 +12,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function ShelfPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("platform");
   return (
     <div className="paper-page">
-      <h1>{t("shelf")}</h1>
-      <ShelfGrid />
+      <ShelfGrid showTitle />
     </div>
   );
 }

@@ -20,7 +20,8 @@ export function SaveButton({ item, icon = false }: { item: ShelfItem; icon?: boo
       aria-label={icon ? label : undefined}
       onClick={() => save(item)}
     >
-      {icon ? <PlayerIcon name={on ? "check" : "plus"} /> : label}
+      <PlayerIcon name={on ? "check" : "plus"} />
+      {icon ? null : label}
     </button>
   );
 }

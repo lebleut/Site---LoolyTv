@@ -104,10 +104,10 @@ export function KidsSearch({
               {letter}
             </button>
           ))}
-          <button type="button" data-f="" onClick={() => search(`${query} `)}>
+          <button className="w" type="button" data-f="" onClick={() => search(`${query} `)}>
             {t("space")}
           </button>
-          <button type="button" data-f="" onClick={() => search(query.slice(0, -1))}>
+          <button className="w" type="button" data-f="" onClick={() => search(query.slice(0, -1))}>
             {t("erase")}
           </button>
         </div>

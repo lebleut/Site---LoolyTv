@@ -12,6 +12,7 @@ import {
   fetchDemoPlaylistVideos,
   fetchDemoTopics,
 } from "@/lib/demo-api";
+import { displayTitle } from "@/lib/display-title";
 import { demoLangForLocale } from "@/lib/demo-locale";
 import { topicIconForSlug } from "@/lib/demo-topic-icons";
 import { resolvePlaylistTopics } from "@/lib/demo-topic-style";
@@ -260,7 +261,7 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
 
           {!loading ? (
             <div className={styles.dialogTitle}>
-              <h2 id="demo-playlist-title">{playlist?.title}</h2>
+              <h2 id="demo-playlist-title">{playlist?.title ? displayTitle(playlist.title) : ""}</h2>
               {meta ? <p>{meta}</p> : null}
               {playlistTopics.length > 0 ? (
                 <ul className={styles.dialogTopics} aria-label={t("playlistTopics")}>
@@ -343,7 +344,7 @@ export function PlaylistDialog({ playlistId, country, onClose }: Props) {
                       ) : null}
                     </div>
                     <div className={styles.videoCopy}>
-                      <strong>{video.title}</strong>
+                      <strong>{displayTitle(video.title)}</strong>
                       <span className={styles.videoMeta}>
                         {video.isShort ? (
                           <em className={styles.shortTag}>{t("videoTagShort")}</em>

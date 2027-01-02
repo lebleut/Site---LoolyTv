@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test src/lib/display-title.test.ts && node scripts/check-messages.mjs"
   },
   "dependencies": {
     "@swc/helpers": "^0.5.23",

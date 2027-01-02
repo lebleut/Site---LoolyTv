@@ -3,8 +3,6 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Baloo_2, Cairo, Nunito_Sans } from "next/font/google";
 import { routing } from "@/i18n/routing";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_URL } from "@/lib/site";
 import { languageAlternates, localizedUrl } from "@/lib/locale-url";
 import "../globals.css";
@@ -76,7 +74,6 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  const t = await getTranslations("nav");
   const isArabic = locale === "ar";
   const dir = isArabic ? "rtl" : "ltr";
   const fontVars = isArabic
@@ -113,26 +110,8 @@ export default async function LocaleLayout({ children, params }: Props) {
   // references inside --font-display / --font-body resolve as invalid.
   return (
     <html lang={locale} dir={dir} className={fontVars}>
-      <head>
-      {/* Google tag (gtag.js) */}
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8KFN1XGK9"></script>
-      <script>
-        {`window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-F8KFN1XGK9');`}
-      </script>
-      </head>
       <body>
-        <NextIntlClientProvider messages={messages}>
-          <a className="skip-link" href="#main">
-            {t("skip")}
-          </a>
-          <SiteHeader />
-          <main id="main">{children}</main>
-          <SiteFooter />
-        </NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

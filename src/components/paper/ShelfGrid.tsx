@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { displayTitle } from "@/lib/display-title";
 import { CoverImage } from "./CoverImage";
 import { PlayerIcon } from "./PlayerIcon";
+import { PlaylistThumb } from "./PlaylistThumb";
 import { useGuest } from "./GuestProvider";
 
 export function ShelfGrid({ showTitle = false }: { showTitle?: boolean }) {
@@ -45,13 +46,8 @@ export function ShelfGrid({ showTitle = false }: { showTitle?: boolean }) {
       </header>
       <div className="paper-grid" data-row="">
         {state.shelf.map((playlist) => (
-          <Link key={playlist.id} className="paper-card" href={`/watch/p/${playlist.id}`} data-f="">
-            <span className="paper-thumb">
-              <CoverImage src={playlist.thumbnail || "/brand/logo.png"} width={320} height={180} />
-            </span>
-            <span className="paper-card-title" dir="auto">
-              {displayTitle(playlist.title)}
-            </span>
+          <Link key={playlist.id} className="paper-card paper-card-show" href={`/watch/p/${playlist.id}`} data-f="">
+            <PlaylistThumb src={playlist.thumbnail} title={displayTitle(playlist.title)} />
             <span className="paper-card-meta">{t("videos", { n: playlist.videoCount })}</span>
           </Link>
         ))}

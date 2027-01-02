@@ -114,6 +114,9 @@ html[data-input="remote"] .paper-root :focus {
   text-decoration: none;
   border-radius: var(--r);
 }
+.paper-card-show {
+  width: 16.2rem;
+}
 .paper-thumb {
   position: relative;
   display: block;
@@ -160,6 +163,78 @@ html[data-input="remote"] .paper-root :focus {
   font-size: 0.85rem;
   color: inherit;
 }
+.paper-thumb-show {
+  border: 0;
+  border-radius: 0.85rem;
+  background: #0a1230;
+  box-shadow: 0 0.45rem 1.1rem rgba(6, 10, 32, 0.38);
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+.paper-thumb-shade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(6, 10, 32, 0.94) 0%, rgba(6, 10, 32, 0.7) 58%, transparent 100%);
+}
+.paper-thumb-play {
+  position: absolute;
+  top: 0.55rem;
+  inset-inline-end: 0.55rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--ink);
+  box-shadow: 0 0.18rem 0 rgba(10, 16, 50, 0.28);
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 0.16s, transform 0.16s;
+}
+.paper-thumb-play .paper-ico {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.paper-thumb-copy {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  padding: 0.45rem 0.7rem 0.5rem;
+  color: #fff;
+}
+.paper-thumb-show .paper-card-title {
+  display: block;
+  margin-top: 0;
+  overflow: hidden;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0.4rem rgba(0, 0, 0, 0.5);
+}
+.paper-card-show .paper-card-meta {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  opacity: 0.88;
+}
+.paper-card-show:hover .paper-thumb-show {
+  transform: translateY(-0.22rem);
+}
+.paper-card-show:hover .paper-thumb-play,
+.paper-card-show:focus-visible .paper-thumb-play,
+html[data-input="remote"] .paper-card-show:focus .paper-thumb-play {
+  opacity: 1;
+  transform: none;
+}
 .paper-card:focus-visible,
 .paper-card:focus {
   outline: none;
@@ -168,6 +243,11 @@ html[data-input="remote"] .paper-root :focus {
 .paper-card:focus-visible .paper-thumb {
   outline: 0.32rem solid var(--focus);
   box-shadow: 0 0 0 0.55rem var(--ink);
+}
+.paper-card-show:focus-visible .paper-thumb-show,
+html[data-input="remote"] .paper-card-show:focus .paper-thumb-show {
+  outline: 0.28rem solid var(--focus);
+  box-shadow: 0 0 0 0.42rem var(--ink), 0 0.55rem 1.1rem rgba(6, 10, 32, 0.4);
 }
 html[data-input="remote"] .paper-card:focus .paper-thumb {
   outline: 0.32rem solid var(--focus);
@@ -205,9 +285,12 @@ html[data-input="remote"] .paper-card:focus .paper-thumb {
   overflow-x: auto;
   padding: 0.9rem 0.2rem 0.6rem;
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .paper-track::-webkit-scrollbar {
   display: none;
+  width: 0;
+  height: 0;
 }
 .paper-track > * + * {
   margin-inline-start: 1.2rem;
@@ -378,6 +461,13 @@ html[data-time="night"] .paper-scene .stars,
   width: min(74rem, 100% - 2.5rem);
   margin: 2rem auto 0;
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.paper-popup::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .paper-sec { position: relative; padding: 3rem 0 4rem; }
 .paper-sec.ground { background: var(--ground); color: var(--on-ground); }
@@ -392,7 +482,7 @@ html[data-time="night"] .paper-scene .stars,
 }
 .paper-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
   gap: 1.4rem 1.2rem;
 }
 .paper-grid .paper-card { width: auto; }
@@ -542,6 +632,13 @@ html[data-kind="app"] body {
   overflow-x: hidden;
   color: var(--on-ground);
   scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.paper-view::-webkit-scrollbar,
+.view::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .paper-stage {
   position: relative;
@@ -808,6 +905,12 @@ html[data-input="remote"] .paper-eps a:focus .paper-thumb {
   padding: 0.35rem;
   align-content: start;
   scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.paper-queue > div::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 .paper-queue button {
   display: grid;
@@ -995,6 +1098,7 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
     gap: 1.2rem 0.9rem;
   }
   .paper-search, .paper-sheets, .paper-stage { grid-template-columns: 1fr; }
+  .paper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; }
   .paper-stage {
     height: auto;
     padding-block: 1.2rem 4rem;
@@ -1075,6 +1179,7 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
   .paper-actions { margin-top: 0.7rem; }
   .paper-popup { margin-top: 0.8rem; }
   .paper-card { width: 11.5rem; }
+  .paper-card-show { width: 12.6rem; }
   .paper-sec { padding: 1.6rem 0 2rem; }
   .paper-foot { padding: 1.1rem 0; }
   .paper-foot a { display: inline-flex; align-items: center; min-height: 2.75rem; }
@@ -1088,6 +1193,13 @@ html[dir="rtl"] .paper-ico.flip { transform: scaleX(-1); }
     justify-content: space-evenly;
     overflow-y: auto;
     padding-block: max(0.3rem, env(safe-area-inset-top)) max(0.3rem, env(safe-area-inset-bottom));
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .dock::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
   .dock > a:not(.avatar) {
     min-height: 2.4rem;

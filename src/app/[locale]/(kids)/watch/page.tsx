@@ -2,6 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CoverImage } from "@/components/paper/CoverImage";
 import { ContinueRail } from "@/components/paper/ContinueRail";
+import { ExploreMoreCard } from "@/components/paper/ExploreMoreCard";
+import { PlayerIcon } from "@/components/paper/PlayerIcon";
 import { PublicPlaylistCard } from "@/components/paper/PublicPlaylistCard";
 import { SaveButton } from "@/components/paper/SaveButton";
 import { Scene } from "@/components/paper/Scene";
@@ -38,6 +40,9 @@ export default async function WatchHomePage({ params }: Props) {
   const [home, universes] = await Promise.all([loadHome(locale, country, age), loadUniverses(locale, country)]);
   const picks = home?.recommendations ?? [];
   const star = picks[0];
+  const starChannel = star?.channelTitle?.trim();
+  const starCount = star ? t("videos", { n: star.videoCount }) : "";
+  const starMeta = starChannel ? `${starChannel}, ${starCount}` : starCount;
 
   return (
     <>
@@ -47,9 +52,10 @@ export default async function WatchHomePage({ params }: Props) {
           {star ? (
             <>
               <h1 dir="auto">{displayTitle(star.title)}</h1>
-              <p>{t("videos", { n: star.videoCount })}</p>
+              <p dir="auto">{starMeta}</p>
               <div className="paper-actions" data-row="">
                 <Link className="paper-btn" href={`/watch/play/${star.id}`} data-f="" data-first="" data-k="star">
+                  <PlayerIcon name="play" />
                   {t("play")}
                 </Link>
                 <SaveButton
@@ -71,7 +77,7 @@ export default async function WatchHomePage({ params }: Props) {
         </div>
         {star ? (
           <Link className="paper-stage-card" href={`/watch/p/${star.id}`} tabIndex={-1} aria-hidden="true">
-            <CoverImage src={star.thumbnail || "/brand/logo.png"} width={320} height={180} />
+            <CoverImage src={star.thumbnail || "/brand/logo.png"} width={640} height={360} />
           </Link>
         ) : null}
       </section>
@@ -87,6 +93,7 @@ export default async function WatchHomePage({ params }: Props) {
                 videosLabel={t("videos", { n: playlist.videoCount })}
               />
             ))}
+            <ExploreMoreCard label={t("exploreMore")} />
           </div>
         </section>
         {universes.length > 0 ? (
@@ -106,7 +113,12 @@ export default async function WatchHomePage({ params }: Props) {
         ) : null}
         {(home?.topicRows ?? []).slice(0, 8).map((row) => (
           <section className="paper-rail" key={row.slug}>
-            <h2>{row.title || row.slug}</h2>
+            <header>
+              <h2>{row.title || row.slug}</h2>
+              <Link className="paper-more" href={`/watch/t/${row.slug}`} data-f="">
+                {t("seeAll")}
+              </Link>
+            </header>
             <div className="paper-track" data-row="">
               {row.playlists.slice(0, 20).map((playlist) => (
                 <PublicPlaylistCard

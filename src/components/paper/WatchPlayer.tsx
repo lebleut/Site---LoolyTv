@@ -3,10 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { displayTitle } from "@/lib/display-title";
 import type { AppVideo } from "@/lib/catalog-types";
+import { QUEUE_THUMB_SIZES, queueThumbnail } from "@/lib/queue-thumbnail";
 import { nextCountdownSeconds, shouldHandleEnded } from "@/platform/player/rules";
 import { deviceKey } from "@/platform/guest/store";
 import { useGuest } from "./GuestProvider";
+import { PlayerIcon } from "./PlayerIcon";
 import { SaveButton } from "./SaveButton";
+
+function formatClock(seconds: number) {
+  const total = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(total / 60);
+  const rest = total % 60;
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
 
 type YtPlayer = {
   playVideo: () => void;
@@ -15,6 +24,7 @@ type YtPlayer = {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  setSize: (width: number, height: number) => void;
   destroy: () => void;
 };
 
@@ -24,6 +34,8 @@ type YtNamespace = {
     config: {
       videoId: string;
       host: string;
+      width: string;
+      height: string;
       playerVars: Record<string, number | string>;
       events: {
         onReady: () => void;
@@ -74,11 +86,14 @@ export function WatchPlayer({
     resting: string;
     restingText: string;
     showControls: string;
+    rotate: string;
   };
   leaveHref: string;
   homeHref: string;
 }) {
   const guest = useGuest();
+  const shellRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YtPlayer | null>(null);
   const endedFor = useRef<string | null>(null);
@@ -95,6 +110,16 @@ export function WatchPlayer({
   const [duration, setDuration] = useState(0);
   const video = videos[index];
   const nextVideo = videos[index + 1];
+
+  const fitPlayer = () => {
+    const box = boxRef.current;
+    const player = playerRef.current;
+    if (!box || !player || typeof player.setSize !== "function") return;
+    const width = Math.round(box.clientWidth);
+    const height = Math.round(box.clientHeight);
+    if (width < 2 || height < 2) return;
+    player.setSize(Math.max(width, 200), Math.max(height, 200));
+  };
 
   const remember = () => {
     if (!video) return;
@@ -146,14 +171,25 @@ export function WatchPlayer({
 
   useEffect(() => {
     let cancelled = false;
+    const host = hostRef.current;
+    if (!host || !video || between) return;
+
+    // YT.Player replaces its mount node. Keep that node outside React so a
+    // later render cannot drop the iframe or leave the player at 640x360.
+    const mount = document.createElement("div");
+    mount.className = "paper-player-slot";
+    host.replaceChildren(mount);
+
     const start = () => {
       const ytWindow = window as YoutubeWindow;
-      if (cancelled || !hostRef.current || !ytWindow.YT || !video || between) return;
+      if (cancelled || !host.contains(mount) || !ytWindow.YT || !video || between) return;
       playerRef.current?.destroy();
       endedFor.current = null;
-      playerRef.current = new ytWindow.YT.Player(hostRef.current, {
+      playerRef.current = new ytWindow.YT.Player(mount, {
         videoId: video.youtubeId,
         host: "https://www.youtube-nocookie.com",
+        width: "100%",
+        height: "100%",
         playerVars: {
           controls: 0,
           disablekb: 1,
@@ -164,6 +200,8 @@ export function WatchPlayer({
         },
         events: {
           onReady: () => {
+            fitPlayer();
+            window.requestAnimationFrame(fitPlayer);
             setPlaying(false);
             playingRef.current = false;
             setDuration(Math.floor(playerRef.current?.getDuration() ?? video.duration ?? 0));
@@ -231,10 +269,28 @@ export function WatchPlayer({
       remember();
       playerRef.current?.destroy();
       playerRef.current = null;
+      host.replaceChildren();
     };
     // Player recreation follows the current video and the between-card.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [video?.youtubeId, between]);
+
+  useEffect(() => {
+    if (between) return;
+    const box = boxRef.current;
+    if (!box) return;
+    const sync = () => fitPlayer();
+    const observer = new ResizeObserver(sync);
+    observer.observe(box);
+    window.addEventListener("resize", sync);
+    document.addEventListener("fullscreenchange", sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", sync);
+      document.removeEventListener("fullscreenchange", sync);
+    };
+  }, [between, cinema]);
 
   useEffect(() => {
     if (between !== "next") return;
@@ -279,6 +335,10 @@ export function WatchPlayer({
       if (dir === "right") playerRef.current?.seekTo((playerRef.current.getCurrentTime() || 0) + 10, true);
       if (dir === "enter") onPlayPause();
     };
+    const onFullscreen = () => {
+      if (!document.fullscreenElement) openControls();
+      fitPlayer();
+    };
     const onPointer = () => poke();
     const reclaim = () => {
       window.setTimeout(() => {
@@ -292,6 +352,7 @@ export function WatchPlayer({
     window.addEventListener("looly-cinema", onCinema);
     window.addEventListener("pointerdown", onPointer);
     window.addEventListener("blur", reclaim);
+    document.addEventListener("fullscreenchange", onFullscreen);
     return () => {
       window.clearInterval(tick);
       document.removeEventListener("visibilitychange", onHide);
@@ -299,6 +360,7 @@ export function WatchPlayer({
       window.removeEventListener("looly-cinema", onCinema);
       window.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("blur", reclaim);
+      document.removeEventListener("fullscreenchange", onFullscreen);
     };
   });
 
@@ -366,10 +428,10 @@ export function WatchPlayer({
   }
 
   return (
-    <div className={`paper-player-open${cinema ? " cinema" : ""}`}>
+    <div ref={shellRef} className={`paper-player-open${cinema ? " cinema" : ""}`}>
       <div className="paper-player-stage">
-        <div className="paper-player">
-          <div ref={hostRef} className="paper-player-slot" />
+        <div ref={boxRef} className="paper-player">
+          <div ref={hostRef} className="paper-player-host" />
         </div>
       </div>
       {cinema ? (
@@ -380,7 +442,8 @@ export function WatchPlayer({
         <>
           <div className="paper-player-bar">
             <p dir="auto">{displayTitle(video.title)}</p>
-            <label className="paper-seek">
+            <label className="paper-seek" dir="ltr">
+              <span className="paper-seek-time">{formatClock(position)}</span>
               <span className="sr-only">{labels.seek}</span>
               <input
                 type="range"
@@ -394,22 +457,28 @@ export function WatchPlayer({
                   setPosition(next);
                 }}
               />
+              <span className="paper-seek-time">{formatClock(duration)}</span>
             </label>
             <div className="paper-controls" data-row="">
+              <a className="paper-round" href={leaveHref} data-f="" aria-label={labels.leave}>
+                <PlayerIcon name="back" />
+              </a>
               <button
-                className="paper-btn paper"
+                className="paper-round"
                 type="button"
                 data-f=""
+                aria-label={labels.previous}
                 onClick={() => setIndex((value) => Math.max(0, value - 1))}
                 disabled={index === 0}
               >
-                {labels.previous}
+                <PlayerIcon name="prev" />
               </button>
               <button
-                className="paper-btn"
+                className="paper-round main"
                 type="button"
                 data-f=""
                 data-first=""
+                aria-label={playing ? labels.pause : labels.play}
                 onClick={() => {
                   if (!playerRef.current) {
                     wantPlay.current = true;
@@ -419,9 +488,20 @@ export function WatchPlayer({
                   else playerRef.current.playVideo();
                 }}
               >
-                {playing ? labels.pause : labels.play}
+                <PlayerIcon name={playing ? "pause" : "play"} />
+              </button>
+              <button
+                className="paper-round"
+                type="button"
+                data-f=""
+                aria-label={labels.next}
+                onClick={() => setIndex((value) => Math.min(value + 1, videos.length - 1))}
+                disabled={index >= videos.length - 1}
+              >
+                <PlayerIcon name="next" />
               </button>
               <SaveButton
+                icon
                 item={{
                   id: playlist.id,
                   title: playlist.title,
@@ -430,48 +510,68 @@ export function WatchPlayer({
                 }}
               />
               <button
-                className="paper-btn paper"
+                className="paper-round"
                 type="button"
                 data-f=""
-                onClick={() => setIndex((value) => Math.min(value + 1, videos.length - 1))}
-                disabled={index >= videos.length - 1}
-              >
-                {labels.next}
-              </button>
-              <button
-                className="paper-btn ink"
-                type="button"
-                data-f=""
+                aria-label={labels.fullscreen}
                 onClick={() => {
-                  const root = document.documentElement;
-                  if (document.fullscreenElement) void document.exitFullscreen();
-                  else if (root.requestFullscreen) void root.requestFullscreen();
-                  else setCinema(true);
+                  const root = shellRef.current ?? document.documentElement;
+                  if (document.fullscreenElement) {
+                    void document.exitFullscreen();
+                    return;
+                  }
+                  if (root.requestFullscreen) {
+                    void root
+                      .requestFullscreen()
+                      .then(() => {
+                        setCinema(true);
+                        document.documentElement.dataset.cinema = "1";
+                        window.requestAnimationFrame(fitPlayer);
+                      })
+                      .catch(() => {
+                        setCinema(true);
+                        document.documentElement.dataset.cinema = "1";
+                      });
+                    return;
+                  }
+                  setCinema(true);
+                  document.documentElement.dataset.cinema = "1";
                 }}
               >
-                {labels.fullscreen}
+                <PlayerIcon name="full" />
               </button>
-              <a className="paper-btn ink" href={leaveHref} data-f="">
-                {labels.leave}
-              </a>
             </div>
           </div>
           <aside className="paper-queue">
             <h2>{labels.queue}</h2>
             <div data-row="">
-              {videos.map((item, itemIndex) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-f=""
-                  aria-current={itemIndex === index ? "true" : undefined}
-                  onClick={() => setIndex(itemIndex)}
-                >
-                  <span dir="auto">{displayTitle(item.title)}</span>
-                </button>
-              ))}
+              {videos.map((item, itemIndex) => {
+                const cover = queueThumbnail(item.youtubeId, item.thumbnail);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-f=""
+                    aria-current={itemIndex === index ? "true" : undefined}
+                    onClick={() => setIndex(itemIndex)}
+                  >
+                    <span className="paper-queue-thumb">
+                      <img
+                        src={cover.src}
+                        srcSet={cover.srcSet}
+                        sizes={QUEUE_THUMB_SIZES}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span dir="auto">{displayTitle(item.title)}</span>
+                  </button>
+                );
+              })}
             </div>
           </aside>
+          <p className="paper-rotate">{labels.rotate}</p>
         </>
       )}
     </div>

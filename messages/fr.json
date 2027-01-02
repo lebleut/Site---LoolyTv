@@ -402,6 +402,7 @@
     "catalogCount": "{n} playlists",
     "topic": "Thème",
     "allTopics": "Tous les thèmes",
+    "topicAll": "Tous",
     "downloadTitle": "Regarder LoolyTv dans le navigateur | LoolyTv",
     "downloadLead": "LoolyTv se lit dans le navigateur.",
     "downloadPending": "Vous pouvez déjà regarder dans le navigateur.",
@@ -422,6 +423,7 @@
     "applyFilters": "Voir les playlists",
     "topicTitle": "Playlists {label} pour enfants | LoolyTv",
     "findOne": "Trouver une playlist",
+    "exploreMore": "En trouver plus",
     "shelfPlay": "Lire mon étagère",
     "shelfCount": "{n} places utilisées sur 20",
     "previous": "Précédente",
@@ -433,6 +435,8 @@
     "backHome": "Retour à l’accueil",
     "space": "Espace",
     "erase": "Effacer",
+    "keyboardSwitch": "Changer de clavier",
+    "keyboardMore": "Autres lettres",
     "gateWrong": "Pas tout à fait. Essayez celle-ci.",
     "guest": "Vous regardez en invité",
     "guestHelp": "L’étagère et la progression restent sur cet appareil.",
@@ -448,6 +452,7 @@
     "offline": "Le catalogue n’a pas pu être chargé.",
     "retry": "Réessayer",
     "showControls": "Afficher les commandes",
+    "rotate": "Tournez le téléphone pour une image plus grande",
     "report": "Signaler une playlist",
     "reportHelp": "Dites-nous si une playlist gardée ne convient pas.",
     "reportSend": "Envoyer le signalement",
@@ -461,6 +466,7 @@
     "suggestPlaceholder": "Lien de playlist ou de chaîne",
     "suggestSend": "Envoyer la suggestion",
     "suggestThanks": "Merci. Nous allons regarder cette suggestion.",
-    "searching": "Recherche…"
+    "searching": "Recherche…",
+    "loadingMore": "Chargement d’autres playlists…"
   }
 }

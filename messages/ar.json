@@ -402,6 +402,7 @@
     "catalogCount": "{n} قائمة",
     "topic": "الموضوع",
     "allTopics": "كل المواضيع",
+    "topicAll": "الكل",
     "downloadTitle": "شاهدوا LoolyTv في المتصفح | LoolyTv",
     "downloadLead": "يعمل LoolyTv في المتصفح.",
     "downloadPending": "يمكنكم المشاهدة الآن في المتصفح.",
@@ -422,6 +423,7 @@
     "applyFilters": "عرض القوائم",
     "topicTitle": "قوائم {label} للأطفال | LoolyTv",
     "findOne": "ابحث عن قائمة",
+    "exploreMore": "اعثر على المزيد",
     "shelfPlay": "شغّل رفّي",
     "shelfCount": "{n} من 20 مكانا",
     "previous": "السابق",
@@ -433,6 +435,8 @@
     "backHome": "العودة إلى الرئيسية",
     "space": "مسافة",
     "erase": "مسح",
+    "keyboardSwitch": "تغيير لوحة المفاتيح",
+    "keyboardMore": "حروف أخرى",
     "gateWrong": "ليس تماما. جرّب هذه.",
     "guest": "تشاهدون كضيف",
     "guestHelp": "يبقى الرف والتقدم على هذا الجهاز.",
@@ -448,6 +452,7 @@
     "offline": "تعذر تحميل المكتبة.",
     "retry": "حاولوا مرة أخرى",
     "showControls": "إظهار الأزرار",
+    "rotate": "أديروا الهاتف لصورة أكبر",
     "report": "الإبلاغ عن قائمة",
     "reportHelp": "أخبرونا إذا كانت قائمة محفوظة غير مناسبة.",
     "reportSend": "إرسال البلاغ",
@@ -461,6 +466,7 @@
     "suggestPlaceholder": "رابط قائمة أو قناة",
     "suggestSend": "إرسال الاقتراح",
     "suggestThanks": "شكرا. سنراجع هذا الاقتراح.",
-    "searching": "جارٍ البحث…"
+    "searching": "جارٍ البحث…",
+    "loadingMore": "تحميل المزيد من القوائم…"
   }
 }

@@ -402,6 +402,7 @@
     "catalogCount": "{n} playlists",
     "topic": "Topic",
     "allTopics": "All topics",
+    "topicAll": "All",
     "downloadTitle": "Watch LoolyTv in the browser | LoolyTv",
     "downloadLead": "LoolyTv plays in the browser.",
     "downloadPending": "You can already watch in the browser.",
@@ -422,6 +423,7 @@
     "applyFilters": "Show playlists",
     "topicTitle": "{label} playlists for kids | LoolyTv",
     "findOne": "Find a playlist",
+    "exploreMore": "Find more",
     "shelfPlay": "Play my shelf",
     "shelfCount": "{n} of 20 places used",
     "previous": "Previous",
@@ -433,6 +435,8 @@
     "backHome": "Back to Home",
     "space": "Space",
     "erase": "Erase",
+    "keyboardSwitch": "Switch keyboard",
+    "keyboardMore": "More letters",
     "gateWrong": "Not quite. Try this one.",
     "guest": "Watching as a guest",
     "guestHelp": "Your shelf and progress stay on this device.",
@@ -448,6 +452,7 @@
     "offline": "The catalog could not be loaded.",
     "retry": "Try again",
     "showControls": "Show controls",
+    "rotate": "Turn your phone sideways for a bigger picture",
     "report": "Report a playlist",
     "reportHelp": "Tell us if a saved playlist does not feel right.",
     "reportSend": "Send the report",
@@ -461,6 +466,7 @@
     "suggestPlaceholder": "Playlist or channel link",
     "suggestSend": "Send the suggestion",
     "suggestThanks": "Thank you. We will look at this suggestion.",
-    "searching": "Searching…"
+    "searching": "Searching…",
+    "loadingMore": "Loading more playlists…"
   }
 }

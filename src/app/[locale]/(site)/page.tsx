@@ -85,6 +85,7 @@ export default async function HomePage({ params }: Props) {
                 key={topic.slug}
                 href={`/topics/${topic.slug}`}
                 label={topic.label}
+                slug={topic.slug}
                 tone={(index % 5) as 0 | 1 | 2 | 3 | 4}
               />
             ))}

@@ -17,11 +17,10 @@ export function AgeFilter() {
   const { state, setAge } = useGuest();
 
   return (
-    <div className="paper-ages" data-row="">
+    <div className="paper-ages" data-row="" role="group" aria-label={t("age")}>
       {AGES.map((age, index) => (
         <button
           key={age.value || "all"}
-          className="paper-btn small paper"
           type="button"
           data-f=""
           data-first={index === 0 ? "" : undefined}

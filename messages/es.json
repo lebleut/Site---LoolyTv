@@ -402,6 +402,7 @@
     "catalogCount": "{n} listas",
     "topic": "Tema",
     "allTopics": "Todos los temas",
+    "topicAll": "Todas",
     "downloadTitle": "Ver LoolyTv en el navegador | LoolyTv",
     "downloadLead": "LoolyTv se ve en el navegador.",
     "downloadPending": "Ya se puede ver en el navegador.",
@@ -422,6 +423,7 @@
     "applyFilters": "Ver listas",
     "topicTitle": "Listas de {label} para niños | LoolyTv",
     "findOne": "Buscar una lista",
+    "exploreMore": "Buscar más",
     "shelfPlay": "Reproducir mi estante",
     "shelfCount": "{n} de 20 sitios usados",
     "previous": "Anterior",
@@ -433,6 +435,8 @@
     "backHome": "Volver al inicio",
     "space": "Espacio",
     "erase": "Borrar",
+    "keyboardSwitch": "Cambiar teclado",
+    "keyboardMore": "Más letras",
     "gateWrong": "No exactamente. Probad esta.",
     "guest": "Estáis viendo como invitados",
     "guestHelp": "El estante y el progreso se quedan en este aparato.",
@@ -448,6 +452,7 @@
     "offline": "No se pudo cargar el catálogo.",
     "retry": "Probar de nuevo",
     "showControls": "Mostrar controles",
+    "rotate": "Gira el teléfono para una imagen más grande",
     "report": "Informar de una lista",
     "reportHelp": "Decidnos si una lista guardada no encaja.",
     "reportSend": "Enviar el aviso",
@@ -461,6 +466,7 @@
     "suggestPlaceholder": "Enlace de lista o canal",
     "suggestSend": "Enviar la sugerencia",
     "suggestThanks": "Gracias. Revisaremos esta sugerencia.",
-    "searching": "Buscando…"
+    "searching": "Buscando…",
+    "loadingMore": "Cargando más listas…"
   }
 }

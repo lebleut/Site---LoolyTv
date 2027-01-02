@@ -22,8 +22,8 @@ export default async function SearchPage({ params }: Props) {
   const home = await loadHome(locale, country, age);
 
   return (
-    <div className="paper-page">
-      <h1>{t("search")}</h1>
+    <div className="paper-page paper-search-page">
+      <h1 className="sr-only">{t("search")}</h1>
       {home ? (
         <KidsSearch country={country} age={age} initial={home.recommendations ?? []} />
       ) : (

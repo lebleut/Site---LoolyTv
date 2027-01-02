@@ -101,7 +101,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   // Font variables must sit on the same element as :root, otherwise the var()
   // references inside --font-display / --font-body resolve as invalid.
   return (
-    <html lang={locale} dir={dir} className={fontVars}>
+    // TIME_SCRIPT and the kids/site layouts set data-time and data-kind on
+    // <html> before hydration, so those attributes cannot match the server HTML.
+    <html lang={locale} dir={dir} className={fontVars} suppressHydrationWarning>
       <body>
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <script

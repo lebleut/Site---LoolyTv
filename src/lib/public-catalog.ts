@@ -112,7 +112,7 @@ export async function loadCatalogPlaylists(
 export async function searchPlaylists(
   locale: string,
   country: string,
-  filters: { age?: string; topic?: string; q?: string; pageSize?: number; lang?: string },
+  filters: { age?: string; topic?: string; q?: string; page?: number; pageSize?: number; lang?: string },
 ) {
   const query = catalogQuery(
     locale,
@@ -121,7 +121,7 @@ export async function searchPlaylists(
       ageBands: filters.age,
       topic: filters.topic,
       q: filters.q,
-      page: "1",
+      page: String(filters.page ?? 1),
       pageSize: String(filters.pageSize ?? 48),
       sort: "views",
     },

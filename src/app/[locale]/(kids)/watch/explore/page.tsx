@@ -35,7 +35,9 @@ export default async function ExplorePage({ params }: Props) {
               key={topic.slug}
               href={`/watch/t/${topic.slug}`}
               label={topic.label}
+              slug={topic.slug}
               tone={(index % 5) as 0 | 1 | 2 | 3 | 4}
+              focusKey={`topic-${topic.slug}`}
             />
           ))}
         </div>

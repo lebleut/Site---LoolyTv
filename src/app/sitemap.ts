@@ -14,7 +14,6 @@ const PAGE_UPDATED = {
   faq: new Date("2027-01-02T00:00:00.000Z"),
   contact: new Date("2026-12-28T00:00:00.000Z"),
   demo: new Date("2027-01-02T00:00:00.000Z"),
-  download: new Date("2027-01-02T00:00:00.000Z"),
   legal: new Date("2026-09-09T00:00:00.000Z"),
 } as const;
 
@@ -28,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: localizedUrl(locale, "/faq"), lastModified: PAGE_UPDATED.faq, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: localizedUrl(locale, "/contact"), lastModified: PAGE_UPDATED.contact, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: localizedUrl(locale, "/demo"), lastModified: PAGE_UPDATED.demo, changeFrequency: "weekly" as const, priority: 0.85 },
-    { url: localizedUrl(locale, "/download"), lastModified: PAGE_UPDATED.download, changeFrequency: "monthly" as const, priority: 0.6 },
     { url: localizedUrl(locale, "/watch"), lastModified: PAGE_UPDATED.home, changeFrequency: "weekly" as const, priority: 0.9 },
   ]);
 

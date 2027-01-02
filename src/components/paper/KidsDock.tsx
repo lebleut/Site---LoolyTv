@@ -21,7 +21,7 @@ export function KidsDock() {
 
   return (
     <nav className="dock" data-row="" aria-label="LoolyTv">
-      <Link className="avatar" href="/signin" data-f="" data-k="avatar" aria-label={t("signIn")}>
+      <Link className="avatar" href="/watch/parents" data-f="" data-k="avatar" aria-label={t("adults")}>
         <Image src="/brand/logo.png" alt="" width={44} height={44} />
       </Link>
       {items.map((item) => {

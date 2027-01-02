@@ -121,7 +121,7 @@ export default async function HomePage({ params }: Props) {
         <div className="paper-wrap">
           <h2>{t("appTitle")}</h2>
           <p>{t("appLead")}</p>
-          <Link className="paper-btn paper" href="/download">
+          <Link className="paper-btn paper" href="/watch">
             {t("appBtn")}
           </Link>
         </div>

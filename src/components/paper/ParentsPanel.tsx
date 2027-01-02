@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { AgeFilter } from "./AgeFilter";
 import { useGuest } from "./GuestProvider";
@@ -73,9 +72,6 @@ export function ParentsPanel({ country }: { country: string }) {
         <section>
           <h2>{t("guest")}</h2>
           <p>{t("guestHelp")}</p>
-          <Link className="paper-btn small" href="/signin" data-f="" data-first="">
-            {t("signIn")}
-          </Link>
         </section>
         <section>
           <h2>{t("age")}</h2>

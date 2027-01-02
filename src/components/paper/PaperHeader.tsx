@@ -14,12 +14,11 @@ export async function PaperHeader() {
       <nav aria-label="Primary">
         <Link href="/demo">{t("catalog")}</Link>
         <Link href="/#parents">{t("parents")}</Link>
-        <Link href="/download">{t("getApp")}</Link>
         <Link href="/faq">{t("faq")}</Link>
       </nav>
       <LanguageSwitcher />
-      <Link className="paper-btn small ink" href="/signin">
-        {t("signIn")}
+      <Link className="paper-btn small ink" href="/watch">
+        {t("watchNow")}
       </Link>
     </header>
   );

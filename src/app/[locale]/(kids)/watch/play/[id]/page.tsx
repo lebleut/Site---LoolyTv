@@ -54,6 +54,7 @@ export default async function PlayPage({ params, searchParams }: Props) {
         resting: t("resting"),
         restingText: t("restingText"),
         showControls: t("showControls"),
+        rotate: t("rotate"),
       }}
       leaveHref={getPathname({ locale, href: `/watch/p/${playlist.id}` })}
       homeHref={getPathname({ locale, href: "/watch" })}

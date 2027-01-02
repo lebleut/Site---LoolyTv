@@ -3,10 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { displayTitle } from "@/lib/display-title";
 import type { AppVideo } from "@/lib/catalog-types";
+import { QUEUE_THUMB_SIZES, queueThumbnail } from "@/lib/queue-thumbnail";
 import { nextCountdownSeconds, shouldHandleEnded } from "@/platform/player/rules";
 import { deviceKey } from "@/platform/guest/store";
 import { useGuest } from "./GuestProvider";
+import { PlayerIcon } from "./PlayerIcon";
 import { SaveButton } from "./SaveButton";
+
+function formatClock(seconds: number) {
+  const total = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(total / 60);
+  const rest = total % 60;
+  return `${minutes}:${String(rest).padStart(2, "0")}`;
+}
 
 type YtPlayer = {
   playVideo: () => void;
@@ -77,6 +86,7 @@ export function WatchPlayer({
     resting: string;
     restingText: string;
     showControls: string;
+    rotate: string;
   };
   leaveHref: string;
   homeHref: string;
@@ -432,7 +442,8 @@ export function WatchPlayer({
         <>
           <div className="paper-player-bar">
             <p dir="auto">{displayTitle(video.title)}</p>
-            <label className="paper-seek">
+            <label className="paper-seek" dir="ltr">
+              <span className="paper-seek-time">{formatClock(position)}</span>
               <span className="sr-only">{labels.seek}</span>
               <input
                 type="range"
@@ -446,22 +457,28 @@ export function WatchPlayer({
                   setPosition(next);
                 }}
               />
+              <span className="paper-seek-time">{formatClock(duration)}</span>
             </label>
             <div className="paper-controls" data-row="">
+              <a className="paper-round" href={leaveHref} data-f="" aria-label={labels.leave}>
+                <PlayerIcon name="back" />
+              </a>
               <button
-                className="paper-btn paper"
+                className="paper-round"
                 type="button"
                 data-f=""
+                aria-label={labels.previous}
                 onClick={() => setIndex((value) => Math.max(0, value - 1))}
                 disabled={index === 0}
               >
-                {labels.previous}
+                <PlayerIcon name="prev" />
               </button>
               <button
-                className="paper-btn"
+                className="paper-round main"
                 type="button"
                 data-f=""
                 data-first=""
+                aria-label={playing ? labels.pause : labels.play}
                 onClick={() => {
                   if (!playerRef.current) {
                     wantPlay.current = true;
@@ -471,9 +488,20 @@ export function WatchPlayer({
                   else playerRef.current.playVideo();
                 }}
               >
-                {playing ? labels.pause : labels.play}
+                <PlayerIcon name={playing ? "pause" : "play"} />
+              </button>
+              <button
+                className="paper-round"
+                type="button"
+                data-f=""
+                aria-label={labels.next}
+                onClick={() => setIndex((value) => Math.min(value + 1, videos.length - 1))}
+                disabled={index >= videos.length - 1}
+              >
+                <PlayerIcon name="next" />
               </button>
               <SaveButton
+                icon
                 item={{
                   id: playlist.id,
                   title: playlist.title,
@@ -482,18 +510,10 @@ export function WatchPlayer({
                 }}
               />
               <button
-                className="paper-btn paper"
+                className="paper-round"
                 type="button"
                 data-f=""
-                onClick={() => setIndex((value) => Math.min(value + 1, videos.length - 1))}
-                disabled={index >= videos.length - 1}
-              >
-                {labels.next}
-              </button>
-              <button
-                className="paper-btn ink"
-                type="button"
-                data-f=""
+                aria-label={labels.fullscreen}
                 onClick={() => {
                   const root = shellRef.current ?? document.documentElement;
                   if (document.fullscreenElement) {
@@ -518,29 +538,40 @@ export function WatchPlayer({
                   document.documentElement.dataset.cinema = "1";
                 }}
               >
-                {labels.fullscreen}
+                <PlayerIcon name="full" />
               </button>
-              <a className="paper-btn ink" href={leaveHref} data-f="">
-                {labels.leave}
-              </a>
             </div>
           </div>
           <aside className="paper-queue">
             <h2>{labels.queue}</h2>
             <div data-row="">
-              {videos.map((item, itemIndex) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-f=""
-                  aria-current={itemIndex === index ? "true" : undefined}
-                  onClick={() => setIndex(itemIndex)}
-                >
-                  <span dir="auto">{displayTitle(item.title)}</span>
-                </button>
-              ))}
+              {videos.map((item, itemIndex) => {
+                const cover = queueThumbnail(item.youtubeId, item.thumbnail);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    data-f=""
+                    aria-current={itemIndex === index ? "true" : undefined}
+                    onClick={() => setIndex(itemIndex)}
+                  >
+                    <span className="paper-queue-thumb">
+                      <img
+                        src={cover.src}
+                        srcSet={cover.srcSet}
+                        sizes={QUEUE_THUMB_SIZES}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    <span dir="auto">{displayTitle(item.title)}</span>
+                  </button>
+                );
+              })}
             </div>
           </aside>
+          <p className="paper-rotate">{labels.rotate}</p>
         </>
       )}
     </div>

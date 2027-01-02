@@ -5,9 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { PublicPlaylistCard } from "./PublicPlaylistCard";
 import type { AppPlaylist } from "@/lib/catalog-types";
 import { playlistHasKidVideo } from "@/lib/kid-filter";
-
-const LATIN = "abcdefghijklmnopqrstuvwxyz".split("");
-const ARABIC = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("");
+import {
+  defaultSearchKeyboard,
+  nextSearchKeyboard,
+  SEARCH_KEYBOARD_MARK,
+  searchKeyboardLetters,
+  type SearchKeyboard,
+} from "@/lib/search-keyboard";
 
 export function KidsSearch({
   country,
@@ -24,7 +28,9 @@ export function KidsSearch({
   const [hits, setHits] = useState<AppPlaylist[]>(initial);
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
-  const letters = locale === "ar" ? ARABIC : LATIN;
+  const [keyboard, setKeyboard] = useState<SearchKeyboard>(() => defaultSearchKeyboard(locale));
+  const letters = searchKeyboardLetters(keyboard);
+  const nextKeyboard = nextSearchKeyboard(keyboard);
   const timer = useRef<number | null>(null);
   const requestId = useRef(0);
 
@@ -69,6 +75,10 @@ export function KidsSearch({
   };
 
   useEffect(() => {
+    setKeyboard(defaultSearchKeyboard(locale));
+  }, [locale]);
+
+  useEffect(() => {
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
@@ -92,10 +102,10 @@ export function KidsSearch({
           autoComplete="off"
           onChange={(event) => search(event.target.value)}
         />
-        <div className="paper-kb" data-row="">
+        <div className="paper-kb" data-row="" dir={keyboard === "arabic" ? "rtl" : "ltr"}>
           {letters.map((letter, index) => (
             <button
-              key={letter}
+              key={`${keyboard}-${letter}`}
               type="button"
               data-f=""
               data-first={index === 0 ? "" : undefined}
@@ -109,6 +119,15 @@ export function KidsSearch({
           </button>
           <button className="w" type="button" data-f="" onClick={() => search(query.slice(0, -1))}>
             {t("erase")}
+          </button>
+          <button
+            className="w paper-kb-switch"
+            type="button"
+            data-f=""
+            aria-label={t("keyboardSwitch")}
+            onClick={() => setKeyboard(nextKeyboard)}
+          >
+            {SEARCH_KEYBOARD_MARK[nextKeyboard]}
           </button>
         </div>
       </div>

@@ -806,6 +806,10 @@ html[data-kind="app"] body {
   font-size: 1.15rem;
 }
 .paper-kb .w { grid-column: span 2; font-size: 0.95rem; }
+.paper-kb .paper-kb-switch {
+  background: var(--sun);
+  color: var(--ink);
+}
 .paper-none { grid-column: 1 / -1; }
 .paper-gate {
   min-height: 100%;
